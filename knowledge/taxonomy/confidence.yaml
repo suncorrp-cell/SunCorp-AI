@@ -1,0 +1,54 @@
+# SAIKB Taxonomy — Confidence
+# -----------------------------------------------------------------------------
+# Defines confidence levels for the `confidence` field on rule documents.
+# Confidence expresses how strongly SunCorp AI stands behind a rule given
+# current evidence, not how important it is (see priorities.yaml).
+#
+# Usage:
+#   - Every rule MUST set `confidence` to one of the ids below.
+#   - Engines may suppress or flag rules below a tenant threshold.
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: confidence
+version: "1.0.0"
+description: >
+  Epistemic strength of a rule based on official guidance, reproducible
+  testing, and consensus. Updated when sources or experiments change outcomes.
+
+confidence_levels:
+  - id: established
+    label: Established
+    rank: 5
+    description: >
+      Aligns with explicit official guidance or universally accepted practice
+      with broad industry validation. Safe default for automated enforcement.
+
+  - id: strong
+    label: Strong
+    rank: 4
+    description: >
+      Supported by official documentation and consistent empirical results
+      across multiple contexts. Minor edge cases may exist.
+
+  - id: moderate
+    label: Moderate
+    rank: 3
+    description: >
+      Reasonable best practice with mixed or context-dependent evidence.
+      Recommend manual review for high-stakes pages.
+
+  - id: emerging
+    label: Emerging
+    rank: 2
+    description: >
+      Early signal from experiments, case studies, or evolving platform
+      behavior. Monitor and re-evaluate frequently.
+
+  - id: experimental
+    label: Experimental
+    rank: 1
+    description: >
+      Hypothesis under active testing. Do not treat as policy without
+      experiment approval (see knowledge/experiments/).

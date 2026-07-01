@@ -1,0 +1,153 @@
+# SAIKB Production Rule — Google Domain
+# -----------------------------------------------------------------------------
+# Rule ID:    G-001
+# UUID:       f47ac10b-58cc-4372-a567-0e02b2c3d479
+# Domain:     google
+# File:       knowledge/google/rules/G-001.yaml
+# -----------------------------------------------------------------------------
+
+rule_id: "G-001"
+
+uuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+
+version: "1.0.0"
+
+title: "Each indexable page must have a unique, descriptive HTML title element"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - title-tag
+    - on-page-seo
+    - indexation
+    - serp
+  language: en
+
+category: on_page_seo
+
+priority: high
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+purpose:
+  summary: >
+    The HTML <title> element is a primary signal for search engines and users
+    to understand page topic and intent. Duplicate or generic titles dilute
+    relevance signals, weaken snippet quality in SERPs, and make it harder for
+    Google to select the correct URL when multiple pages compete for similar
+    queries. This rule ensures every indexable page communicates a distinct,
+    accurate subject in the title tag.
+  outcomes:
+    - "Improved crawl efficiency through unambiguous page differentiation"
+    - "Higher-quality SERP snippets and click-through potential"
+    - "Reduced risk of keyword cannibalization between URLs on the same site"
+
+implementation:
+  scope:
+    - "All indexable HTML documents (200 OK, not noindex)"
+    - "Primary canonical URLs only — exclude parameterized duplicates"
+  requirements:
+    - id: impl-1
+      description: >
+        Every indexable page includes exactly one <title> element in <head>.
+    - id: impl-2
+      description: >
+        The title text is unique across all indexable URLs on the property
+        (case-insensitive comparison after normalization of whitespace).
+    - id: impl-3
+      description: >
+        The title describes the specific page content and primary user intent;
+        avoid site-wide boilerplate as the entire title (e.g. "Home | Brand"
+        alone on interior pages).
+    - id: impl-4
+      description: >
+        Title length is practical for SERP display: target 50–60 characters
+        where possible; avoid truncation of critical terms when exceeding
+        ~60 characters.
+  steps:
+    - order: 1
+      action: >
+        Inventory indexable URLs and extract <title> text from rendered HTML
+        or CMS export.
+    - order: 2
+      action: >
+        Flag duplicates, missing titles, and empty/whitespace-only titles.
+    - order: 3
+      action: >
+        Rewrite titles to reflect page-specific primary topic; place brand
+        name at the end when used (e.g. "Service Name | Location | Brand").
+    - order: 4
+      action: >
+        Re-crawl or request indexing after bulk title corrections on large sites.
+  exceptions:
+    - "Intentionally noindexed pages are out of scope"
+    - "Paginated series may share a base topic but MUST differ (e.g. page number or facet)"
+    - "Hreflang alternates are evaluated per locale URL — uniqueness is per locale, not global string"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Crawl indexable URLs; assert presence of single <title>; compute
+        duplicate-title clusters; measure character length distribution.
+    - type: manual
+      description: >
+        Review flagged duplicates for legitimate pagination/facet patterns;
+        confirm title aligns with visible H1 and primary content.
+  pass_criteria:
+    - "100% of sampled indexable URLs have a non-empty <title>"
+    - "No duplicate title text among indexable URLs within the property"
+    - "Title reflects page-specific topic when reviewed on a 5% sample"
+  fail_criteria:
+    - "Any indexable URL missing <title> or with empty title text"
+    - "Two or more indexable URLs share identical normalized title text"
+    - "Title is generic site slogan with no page-specific descriptor"
+
+source:
+  primary:
+    title: "Google Search Central — Influencing your title links in search results"
+    url: "https://developers.google.com/search/docs/appearance/title-link"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "Google Search Central — Create helpful, reliable, people-first content"
+      url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "title-link"
+  documentation_url: "https://developers.google.com/search/docs/appearance/title-link"
+  section: "Influencing your title links in search results"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Google uses the <title> element, if present, to determine the title link
+      shown in search results.
+  notes: >
+    Title links may be rewritten by Google when the provided title is not
+    descriptive or relevant; providing unique, accurate titles remains best practice.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — unique descriptive title tags"
+    changes:
+      - "Published G-001 with established confidence and seo_audit binding"
+
+engines:
+  - seo_audit
+  - content_engineering

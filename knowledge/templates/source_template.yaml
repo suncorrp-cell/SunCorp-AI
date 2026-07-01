@@ -1,0 +1,49 @@
+# SAIKB Source Template
+# -----------------------------------------------------------------------------
+# Copy this file to: knowledge/<domain>/sources/<SOURCE-ID>.yaml
+# Example: knowledge/google/sources/GS-001.yaml
+#
+# Sources are canonical references cited by rules. Keeping sources separate
+# allows multiple rules to share one evidence document and update URLs once.
+#
+# Required fields:
+#   source_id, version, title, type, url, status, last_verified
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+# Stable identifier: <DOMAIN-PREFIX>S-<NNN> (e.g. GS-001 for google sources)
+source_id: "GS-000"
+
+version: "1.0.0"
+
+title: "Source document title as published"
+
+# Source type for filtering and trust weighting
+type: official_guidance  # official_guidance | documentation | research | case_study | internal
+
+url: "https://developers.google.com/search/docs/..."
+
+# Publisher or author organization
+publisher: "Google"
+
+# Brief summary of what this source establishes
+summary: >
+  What claims or practices this source supports. Used when rules reference
+  this source by id instead of embedding URLs inline.
+
+# Taxonomy-aligned trust signal (see taxonomy/confidence.yaml for analogy)
+reliability: established  # established | strong | moderate | emerging
+
+# Lifecycle: active | broken_link | superseded | archived
+status: active
+
+# ISO 8601 date the URL and content were last confirmed accurate
+last_verified: "2026-01-01"
+
+# Rule IDs that cite this source (maintained for traceability)
+cited_by:
+  - "G-000"
+
+# Optional archival note when status is superseded
+# superseded_by: "GS-001"

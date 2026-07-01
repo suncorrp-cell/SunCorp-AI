@@ -1,0 +1,139 @@
+# SAIKB Rule Template
+# -----------------------------------------------------------------------------
+# Copy this file to: knowledge/<domain>/rules/<RULE-ID>.yaml
+# Example: knowledge/google/rules/G-001.yaml
+#
+# Required fields (top-level keys):
+#   rule_id, uuid, version, title, metadata, category, priority, confidence,
+#   purpose, implementation, validation, source, status, last_reviewed, history
+#
+# Google domain rules (knowledge/google/rules/) MUST also include:
+#   google_reference
+#
+# Taxonomy references (must match knowledge/taxonomy/*.yaml):
+#   category   -> categories.yaml id
+#   priority   -> priorities.yaml id
+#   confidence -> confidence.yaml id
+#   status     -> rule_status.yaml id
+#   rule_type  -> rule_types.yaml id (recommended)
+#
+# Do not remove this template from knowledge/templates/.
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+# Stable identifier: <DOMAIN-PREFIX>-<NNN> (e.g. G-001 for google domain)
+rule_id: "G-000"
+
+# Immutable RFC 4122 UUID — assign once at creation; never reuse across rules
+uuid: "00000000-0000-4000-8000-000000000000"
+
+# Semantic version of this rule document (increment on material content change)
+version: "1.0.0"
+
+# Short, unique human title for UI, reports, and cross-references
+title: "Rule title — concise imperative statement"
+
+# Document provenance, ownership, and indexing tags (not taxonomy enums)
+metadata:
+  domain: google  # matches parent folder: google | ai | technical | ...
+  created: "2026-01-01"       # ISO 8601 YYYY-MM-DD
+  updated: "2026-01-01"       # ISO 8601 YYYY-MM-DD — bump on every edit
+  authors:
+    - name: "Author or team name"
+      role: maintainer        # maintainer | reviewer | contributor
+  tags:
+    - "free-form-tag"
+  language: en                # BCP 47 language of rule content
+
+# Taxonomy: categories.yaml
+category: on_page_seo
+
+# Taxonomy: priorities.yaml
+priority: medium
+
+# Taxonomy: confidence.yaml
+confidence: moderate
+
+# Taxonomy: rule_types.yaml (recommended)
+rule_type: requirement
+
+# Taxonomy: rule_status.yaml — use `draft` until SME approval
+status: draft
+
+# ISO 8601 date of last editorial or evidence review (YYYY-MM-DD)
+last_reviewed: "2026-01-01"
+
+# Why this rule exists and what outcome it drives
+purpose:
+  summary: >
+    One paragraph explaining the business and SEO rationale for this rule.
+  outcomes:
+    - "Measurable or qualitative outcome this rule supports"
+    - "Second outcome if applicable"
+
+# How practitioners and engines should apply the rule
+implementation:
+  scope:
+    - "Where this applies (e.g. all indexable HTML pages)"
+  requirements:
+    - id: impl-1
+      description: "Concrete, testable requirement statement"
+      notes: "Optional clarifying context"
+  steps:
+    - order: 1
+      action: "Ordered action for humans or automation"
+  exceptions:
+    - "Documented edge cases where the rule does not apply"
+
+# How to verify compliance (manual or automated in future engines)
+validation:
+  methods:
+    - type: automated
+      description: "Future engine check description"
+    - type: manual
+      description: "Human review criterion"
+  pass_criteria:
+    - "Explicit condition that constitutes a pass"
+  fail_criteria:
+    - "Explicit condition that constitutes a fail"
+
+# Provenance — link to knowledge/<domain>/sources/ when a source doc exists
+source:
+  primary:
+    title: "Official or canonical source title"
+    url: "https://example.com/documentation"
+    accessed: "2026-01-01"
+  supporting:
+    - title: "Optional secondary reference"
+      url: "https://example.com/article"
+
+# Google domain only — structured link to Search Central guidance
+google_reference:
+  doc_id: "title-link"
+  documentation_url: "https://developers.google.com/search/docs/appearance/title-link"
+  section: "Influencing your title links in search results"
+  guideline_type: official      # official | best_practice | spam_policy | quality
+  applies_to:                   # Google surfaces this guidance affects
+    - web_search
+  notes: >
+    Optional context on how Google describes this signal; cite verbatim
+    quotes in `excerpts` when useful for auditors.
+
+# Append-only editorial changelog (newest entry first)
+history:
+  - version: "1.0.0"
+    date: "2026-01-01"
+    author: "maintainer@example.com"
+    action: created             # created | updated | reviewed | activated | deprecated
+    summary: "Initial rule document"
+    changes:
+      - "First version published"
+
+# Optional: limit which engines load this rule (see taxonomy/engines.yaml)
+# engines:
+#   - seo_audit
+
+# Optional lineage when superseding another rule
+# replaces: "G-000"
+# related_rules:
+#   - "G-000"

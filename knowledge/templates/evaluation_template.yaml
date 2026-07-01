@@ -1,0 +1,59 @@
+# SAIKB Evaluation Template
+# -----------------------------------------------------------------------------
+# Copy this file to: knowledge/validation/checklists/<CHECKLIST-ID>.yaml
+# Example: knowledge/validation/checklists/CL-GOOGLE-PRE-PUBLISH.yaml
+#
+# Evaluations group rules and checklist items into repeatable audit flows.
+# Used by validation workflows and future engines before publish or deploy.
+#
+# Required fields:
+#   evaluation_id, version, title, type, status, items, last_reviewed
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+evaluation_id: "EVAL-0000"
+
+version: "1.0.0"
+
+title: "Evaluation checklist title"
+
+# evaluation type: pre_publish | periodic_audit | launch_gate | regression
+type: pre_publish
+
+status: active  # draft | active | deprecated
+
+last_reviewed: "2026-01-01"
+
+description: >
+  When to run this evaluation and what gate it protects (e.g. before CMS
+  publish, monthly technical audit).
+
+# Domains whose rules are in scope
+domains:
+  - google
+
+# Optional engine binding (see taxonomy/engines.yaml)
+engines:
+  - seo_audit
+
+# Checklist items — reference rules by id or define ad-hoc checks
+items:
+  - id: item-1
+    rule_id: "G-000"
+    required: true
+    description: "Optional override label for this context"
+
+  - id: item-2
+    rule_id: null
+    required: false
+    description: "Ad-hoc manual check not yet codified as a rule"
+    validation:
+      method: manual
+      pass_criteria:
+        - "Reviewer confirms criterion met"
+
+# Scoring (optional): minimum pass rate to clear the gate
+gate:
+  required_pass_rate: 1.0
+  allow_waivers: false

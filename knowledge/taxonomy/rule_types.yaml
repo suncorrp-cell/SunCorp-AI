@@ -1,0 +1,48 @@
+# SAIKB Taxonomy — Rule Types
+# -----------------------------------------------------------------------------
+# Defines rule types for the optional `rule_type` field on rule documents.
+# Types describe HOW a rule is applied, not WHAT category it belongs to.
+#
+# Usage:
+#   - Rules SHOULD set `rule_type` when the enforcement mechanism differs.
+#   - Engines use rule_type to select validators, checkers, or advisory output.
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: rule_types
+version: "1.0.0"
+description: >
+  Mechanical classification of rules by enforcement style. Helps engines
+  register the correct handler without parsing free-text implementation steps.
+
+rule_types:
+  - id: requirement
+    label: Requirement
+    description: >
+      Must be satisfied for compliance. Failures produce actionable defects.
+
+  - id: recommendation
+    label: Recommendation
+    description: >
+      Strong guidance that improves outcomes but is not a hard gate.
+
+  - id: advisory
+    label: Advisory
+    description: >
+      Contextual tip or pattern to consider; no pass/fail semantics.
+
+  - id: threshold
+    label: Threshold
+    description: >
+      Numeric or bounded constraint (length, count, ratio) with explicit limits.
+
+  - id: pattern
+    label: Pattern
+    description: >
+      Structural or regex-detectable HTML/content pattern to match or avoid.
+
+  - id: checklist_item
+    label: Checklist Item
+    description: >
+      Human-verified item used in validation checklists (see validation/).

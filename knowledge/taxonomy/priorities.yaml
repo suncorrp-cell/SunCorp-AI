@@ -1,0 +1,53 @@
+# SAIKB Taxonomy — Priorities
+# -----------------------------------------------------------------------------
+# Defines priority levels for the `priority` field on rule documents.
+# Priority drives remediation order, audit severity weighting, and engine
+# execution scheduling when not all rules can run in a single pass.
+#
+# Usage:
+#   - Every rule MUST set `priority` to one of the ids below.
+#   - Higher numeric `weight` = more urgent in default sort order.
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: priorities
+version: "1.0.0"
+description: >
+  Relative urgency of applying or validating a rule. Distinct from confidence
+  (how sure we are the rule is correct) and status (lifecycle state).
+
+priorities:
+  - id: critical
+    label: Critical
+    weight: 100
+    description: >
+      Blocking issue or high-risk gap that can materially harm rankings,
+      indexation, or compliance. Address before launch or immediately in audits.
+
+  - id: high
+    label: High
+    weight: 75
+    description: >
+      Strong impact on visibility or user trust. Should be fixed in the current
+      sprint or audit cycle.
+
+  - id: medium
+    label: Medium
+    weight: 50
+    description: >
+      Meaningful improvement opportunity. Schedule within normal roadmap cadence.
+
+  - id: low
+    label: Low
+    weight: 25
+    description: >
+      Incremental or contextual optimization. Apply when higher priorities are
+      satisfied.
+
+  - id: informational
+    label: Informational
+    weight: 10
+    description: >
+      Guidance or best practice with limited direct ranking impact. Useful for
+      education and long-tail quality gains.

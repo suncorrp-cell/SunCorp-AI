@@ -1,0 +1,63 @@
+# SAIKB Experiment Template
+# -----------------------------------------------------------------------------
+# Copy this file to: knowledge/experiments/<EXPERIMENT-ID>.yaml
+# Example: knowledge/experiments/EXP-2026-001.yaml
+#
+# Experiments test hypotheses that may promote rules from `emerging` to
+# `established` confidence. Phase 1 stores experiment definitions only;
+# execution is handled by the experiment_runner engine in a future phase.
+#
+# Required fields:
+#   experiment_id, version, title, hypothesis, status, created, owner
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+experiment_id: "EXP-0000"
+
+version: "1.0.0"
+
+title: "Short experiment name"
+
+status: proposed  # proposed | running | completed | cancelled
+
+# ISO 8601 dates
+created: "2026-01-01"
+started: null
+completed: null
+
+owner: "team-or-individual@example.com"
+
+# What we expect to learn
+hypothesis: >
+  If we change X on pages matching criteria Y, metric Z will improve by
+  a measurable amount within the observation window.
+
+# Rules or categories this experiment may affect on completion
+related_rules:
+  - "G-000"
+
+related_categories:
+  - on_page_seo
+
+# Methodology
+design:
+  type: ab_test  # ab_test | before_after | cohort | observational
+  sample:
+    description: "Pages, properties, or markets in scope"
+    minimum_size: 100
+  duration_days: 28
+  metrics:
+    - name: "organic_clicks"
+      source: "google_search_console"
+    - name: "average_position"
+      source: "google_search_console"
+  guardrails:
+    - "No negative impact on indexation rate"
+
+# Outcomes recorded when status becomes completed
+results:
+  summary: null
+  outcome: null  # supported | rejected | inconclusive
+  confidence_impact: null  # rule id -> suggested new confidence id
+  notes: null

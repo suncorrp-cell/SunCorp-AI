@@ -1,0 +1,98 @@
+# SAIKB Taxonomy — Engines
+# -----------------------------------------------------------------------------
+# Registers SunCorp AI engines that will consume knowledge rules in future
+# phases. No engine code exists in Phase 1; this file is the contract for
+# which domains and rule types each engine may load.
+#
+# Usage:
+#   - Rules MAY list applicable `engines` by id for scoped loading.
+#   - Omitting `engines` on a rule means all registered engines for that
+#     domain may consume it (default open binding).
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: engines
+version: "1.0.0"
+description: >
+  Planned consumption endpoints for SAIKB knowledge. IDs map to app/engines/
+  modules when implemented. Phase 1 defines contracts only.
+
+engines:
+  - id: seo_audit
+    label: SEO Audit Engine
+    status: planned
+    description: >
+      Site-wide and page-level SEO audits against google, technical, and
+      on-page rules.
+    domains:
+      - google
+      - technical
+      - ctr
+      - internal_links
+      - images
+    rule_types:
+      - requirement
+      - recommendation
+      - threshold
+      - pattern
+
+  - id: content_engineering
+    label: Content Engineering Engine
+    status: planned
+    description: >
+      Content briefs, rewrites, and structure recommendations from eeat and
+      content-quality rules.
+    domains:
+      - eeat
+      - google
+      - ai
+    rule_types:
+      - requirement
+      - recommendation
+      - advisory
+
+  - id: schema_validator
+    label: Schema Validator Engine
+    status: planned
+    description: >
+      Structured data validation and rich-result eligibility checks.
+    domains:
+      - schema
+    rule_types:
+      - requirement
+      - pattern
+      - threshold
+
+  - id: gbp_optimizer
+    label: GBP Optimizer Engine
+    status: planned
+    description: >
+      Google Business Profile completeness and local visibility rules.
+    domains:
+      - gbp
+    rule_types:
+      - requirement
+      - checklist_item
+
+  - id: ai_visibility
+    label: AI Visibility Engine
+    status: planned
+    description: >
+      Measuring and improving citation likelihood in AI answer surfaces.
+    domains:
+      - ai
+    rule_types:
+      - recommendation
+      - advisory
+      - emerging
+
+  - id: experiment_runner
+    label: Experiment Runner Engine
+    status: planned
+    description: >
+      Executes controlled SEO experiments and feeds results back into
+      confidence scores.
+    domains:
+      - experiments
+    rule_types: []

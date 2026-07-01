@@ -1,0 +1,50 @@
+# SAIKB Taxonomy — Rule Status
+# -----------------------------------------------------------------------------
+# Defines lifecycle states for the `status` field on rule documents.
+# Status controls whether engines include a rule in production evaluations.
+#
+# Usage:
+#   - Every rule MUST set `status` to one of the ids below.
+#   - Only `active` rules are consumed by production engines by default.
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: rule_status
+version: "1.0.0"
+description: >
+  Editorial and operational lifecycle of a knowledge rule. Distinct from
+  experiment status (see experiment_template.yaml).
+
+statuses:
+  - id: draft
+    label: Draft
+    production_eligible: false
+    description: >
+      Work in progress. Content may be incomplete or unreviewed. Not for
+      automated enforcement.
+
+  - id: review
+    label: In Review
+    production_eligible: false
+    description: >
+      Complete draft awaiting subject-matter expert or lead approval.
+
+  - id: active
+    label: Active
+    production_eligible: true
+    description: >
+      Approved for production use. Engines load and apply unless superseded.
+
+  - id: deprecated
+    label: Deprecated
+    production_eligible: false
+    description: >
+      Superseded or no longer recommended. Retained for audit history; link
+      to replacement rule in `supersedes` / `replaced_by` when applicable.
+
+  - id: archived
+    label: Archived
+    production_eligible: false
+    description: >
+      Removed from active catalogs. Kept for compliance and version traceability.

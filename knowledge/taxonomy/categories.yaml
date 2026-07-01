@@ -1,0 +1,101 @@
+# SAIKB Taxonomy — Categories
+# -----------------------------------------------------------------------------
+# Defines rule categories used in the `category` field of rule documents.
+# Categories group rules by SEO / visibility concern for filtering, reporting,
+# and engine routing (e.g. only run on-page rules during a content audit).
+#
+# Usage:
+#   - Every rule MUST reference exactly one `category.id` from this file.
+#   - Engines resolve the full category metadata at load time.
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+taxonomy: categories
+version: "1.0.0"
+description: >
+  Top-level classification of SAIKB rules by domain concern. IDs are stable
+  identifiers; labels are human-readable names for UI and reports.
+
+categories:
+  - id: on_page_seo
+    label: On-Page SEO
+    description: >
+      Elements visible on the page or in HTML head that influence relevance
+      and snippets (titles, meta descriptions, headings, content structure).
+    domains:
+      - google
+      - ctr
+
+  - id: technical_seo
+    label: Technical SEO
+    description: >
+      Crawlability, indexability, site architecture, performance signals,
+      and machine-readable page quality.
+    domains:
+      - google
+      - technical
+
+  - id: content_quality
+    label: Content Quality
+    description: >
+      Depth, originality, usefulness, and alignment with search intent.
+    domains:
+      - google
+      - eeat
+
+  - id: eeat_trust
+    label: E-E-A-T & Trust
+    description: >
+      Experience, expertise, authoritativeness, and trustworthiness signals.
+    domains:
+      - eeat
+      - google
+
+  - id: structured_data
+    label: Structured Data
+    description: >
+      Schema.org markup, rich results eligibility, and JSON-LD correctness.
+    domains:
+      - schema
+      - google
+
+  - id: internal_linking
+    label: Internal Linking
+    description: >
+      Link graph, anchor text, crawl paths, and topical clustering via links.
+    domains:
+      - internal_links
+      - google
+
+  - id: media_seo
+    label: Media & Image SEO
+    description: >
+      Image optimization, alt text, formats, and visual search readiness.
+    domains:
+      - images
+      - google
+
+  - id: local_presence
+    label: Local & GBP
+    description: >
+      Google Business Profile, local pack, and location-based visibility.
+    domains:
+      - gbp
+      - google
+
+  - id: ai_visibility
+    label: AI Visibility
+    description: >
+      Discoverability and citation in AI assistants, answer engines, and LLM
+      retrieval surfaces.
+    domains:
+      - ai
+
+  - id: snippet_ctr
+    label: Snippets & CTR
+    description: >
+      SERP presentation, click-through optimization, and rich snippet tactics.
+    domains:
+      - ctr
+      - google
