@@ -1,0 +1,176 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-009 | Evidence: RES-GOOGLE-003 | Module: MOD-GOOGLE-002
+
+rule_id: "G-009"
+
+schema_version: "1.0"
+
+uuid: "309e0f1a-ab32-4229-c901-234567890009"
+
+version: "1.0.0"
+
+title: "HTTP status codes must support correct Googlebot crawl and recrawl behavior"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - http-status
+    - soft-404
+    - crawl-responses
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-007
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    URLs return appropriate HTTP status codes: removed pages use 404/410, unchanged
+    content may use 304, and no soft 404s or prolonged 503/429 without cause.
+  fail_message: >
+    Status code misuse detected — soft 404s, missing 404/410 on removed pages,
+    or harmful prolonged unavailable responses.
+  recommendation: >
+    Return true 404/410 for deleted content; fix soft 404s returning 200 with
+    error pages; use 304 when content unchanged; limit 503/429 to brief overloads.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+    - "research/google/RES-GOOGLE-003.yaml"
+
+purpose:
+  summary: >
+    HTTP responses guide Googlebot behavior: 404/410 signal permanent removal,
+    304 improves efficiency when content is unchanged, and 503/429 temporarily
+    slow crawling. Soft 404s (200 with not-found content) waste crawl resources
+    and harm user experience. Prolonged 503/429 can drop URLs from the index.
+    This rule ensures status codes match page reality.
+  outcomes:
+    - "Efficient recrawl of changed vs unchanged content"
+    - "Removed URLs stop consuming crawl resources"
+    - "No false-success signals confusing crawlers or users"
+
+implementation:
+  scope:
+    - "All HTML and indexable resource URLs"
+    - "Removed, merged, and error pages"
+  requirements:
+    - id: impl-1
+      description: >
+        Permanently removed pages return HTTP 404 or 410, not 200 with an error
+        message (soft 404).
+    - id: impl-2
+      description: >
+        Moved pages use appropriate 301 redirects to the canonical destination.
+    - id: impl-3
+      description: >
+        Unchanged content may return 304 Not Modified when supported to improve
+        crawl efficiency.
+    - id: impl-4
+      description: >
+        503 or 429 are used only for temporary overload; not returned for more
+        than a few days on important URLs.
+    - id: impl-5
+      description: >
+        Avoid chronic 5xx on crawlable URLs — Googlebot slows crawling when
+        servers signal distress.
+  steps:
+    - order: 1
+      action: >
+        Audit removed URLs for 404/410 vs soft 404 in Index Coverage and crawl logs.
+    - order: 2
+      action: >
+        Fix CMS templates that return 200 for missing content.
+    - order: 3
+      action: >
+        Implement 304 where content versioning allows.
+    - order: 4
+      action: >
+        Monitor 5xx/503 rates during traffic spikes; restore 2xx when stable.
+  exceptions:
+    - "Brief maintenance windows with documented temporary 503"
+    - "Intentional 401/403 on authenticated-only resources"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        HTTP probe priority URLs; classify status codes; detect soft 404 patterns
+        (200 + thin/error content).
+    - type: manual
+      description: >
+        Review Index Coverage soft 404 report and confirm fixes.
+  pass_criteria:
+    - "No soft 404s on audited removed-page sample"
+    - "Removed URLs return 404 or 410"
+    - "No prolonged 503/429 on important URLs beyond documented maintenance"
+  fail_criteria:
+    - "Soft 404 pattern on removed or empty pages"
+    - "Deleted content still returns 200"
+    - "503/429 sustained beyond ~2 days on key URLs without remediation"
+
+source:
+  primary:
+    title: "Google Search Central — Troubleshoot Google Search crawling errors"
+    url: "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-003"
+      url: "research/google/RES-GOOGLE-003.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Large site owner's guide to managing your crawl budget"
+      url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "troubleshoot-crawling-errors"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+  section: "soft 404 errors"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      A soft 404 error is when a URL that returns a page telling the user that
+      the page does not exist and also a 200 (success) status code.
+    - >
+      Returning 503 or 429 for more than 2 days will cause Google to drop those
+      URLs from the index.
+  notes: >
+    Custom 404 pages must still return HTTP 404 status to search engines.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — HTTP status codes and crawl responses"
+    changes:
+      - "Derived from RES-GOOGLE-003"
+      - "Depends on G-007"
+
+engines:
+  - seo_audit

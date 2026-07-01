@@ -1,0 +1,116 @@
+# SAIKB Google Domain Module — Crawling
+# -----------------------------------------------------------------------------
+# Module ID:   MOD-GOOGLE-002
+# File:        knowledge/google/modules/crawling.yaml
+# Domain:      google
+#
+# Bundles research evidence and production rules for Google's crawling ecosystem:
+# URL discovery, crawlability, robots.txt, HTTP responses, sitemaps, and crawl
+# budget. Rules G-007–G-011 are active and validated.
+# -----------------------------------------------------------------------------
+
+module_id: "MOD-GOOGLE-002"
+
+schema_version: "1.0"
+
+title: "Google Crawling"
+
+domain: google
+
+owner: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"
+
+description: >
+  Represents Google's crawling ecosystem as documented in Google Search Central:
+  how URLs are discovered, whether Googlebot can access and fetch pages, how
+  robots.txt and HTTP status codes affect crawl behavior, how sitemaps support
+  discovery, and how crawl budget applies to large or rapidly changing sites.
+  This module connects research RES-GOOGLE-003 to production technical rules
+  G-007 through G-011 for seo_audit workflows.
+
+status:
+  research: complete
+  rules: complete
+  validation: complete
+  tests: complete
+  production: true
+
+research:
+  primary: "RES-GOOGLE-003"
+  related:
+    - "RES-GOOGLE-001"
+
+rules:
+  - rule_id: "G-007"
+    role: foundation
+    title: "URL Discovery & Crawlability"
+    status: active
+    depends_on: []
+
+  - rule_id: "G-008"
+    role: requirement
+    title: "robots.txt"
+    status: active
+    depends_on:
+      - "G-007"
+
+  - rule_id: "G-009"
+    role: requirement
+    title: "HTTP Status Codes & Crawl Responses"
+    status: active
+    depends_on:
+      - "G-007"
+
+  - rule_id: "G-010"
+    role: requirement
+    title: "XML Sitemaps & URL Discovery"
+    status: active
+    depends_on:
+      - "G-007"
+
+  - rule_id: "G-011"
+    role: recommendation
+    title: "Crawl Budget & Crawl Optimization"
+    status: active
+    depends_on:
+      - "G-007"
+
+official_documents:
+  - title: "In-depth guide to how Google Search works"
+    url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Introduction to robots.txt"
+    url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Learn about sitemaps"
+    url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Large site owner's guide to managing your crawl budget"
+    url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Troubleshoot Google Search crawling errors"
+    url: "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Google Crawling and Indexing"
+    url: "https://developers.google.com/search/docs/crawling-indexing"
+    cited_in: "RES-GOOGLE-003"
+
+  - title: "Google Search Essentials"
+    url: "https://developers.google.com/search/docs/essentials"
+    cited_in: "RES-GOOGLE-001"
+
+engines:
+  - seo_audit
+  - technical_audit
+  - content_engineering
+
+categories:
+  - crawling
+  - technical_seo
+  - indexability

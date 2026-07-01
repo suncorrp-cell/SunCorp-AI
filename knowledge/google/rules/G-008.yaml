@@ -1,0 +1,174 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-008 | Evidence: RES-GOOGLE-003 | Module: MOD-GOOGLE-002
+
+rule_id: "G-008"
+
+schema_version: "1.0"
+
+uuid: "208d9e0f-9a21-4118-b890-123456780008"
+
+version: "1.0.0"
+
+title: "robots.txt must correctly manage crawl access without misblocking important content"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - robots-txt
+    - crawlability
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-007
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    robots.txt is valid, intentional, and does not block Googlebot from important
+    content or critical resources needed to understand pages.
+  fail_message: >
+    robots.txt misblocks important URLs, uses disallow as a substitute for
+    noindex, or blocks resources required for page understanding.
+  recommendation: >
+    Audit robots.txt against priority URL list; unblock important paths; use
+    noindex for pages that must not appear in Search, not robots.txt alone.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+    - "research/google/RES-GOOGLE-003.yaml"
+
+purpose:
+  summary: >
+    robots.txt tells crawlers which URLs may be fetched, mainly to manage crawl
+    traffic — it is not a mechanism to keep pages out of Google Search. Misusing
+    robots.txt to hide pages, blocking critical CSS/JS, or accidentally
+    disallowing important paths prevents crawl and understanding. This rule
+    ensures robots.txt is used as Google intends.
+  outcomes:
+    - "Googlebot can reach pages meant to be crawled"
+    - "Crawl traffic managed without hiding content from Search incorrectly"
+    - "Rendering resources available for meaningful page analysis"
+
+implementation:
+  scope:
+    - "Site-wide robots.txt and CMS-generated robots rules"
+    - "All user agents affecting Googlebot (Googlebot, Googlebot-Image, etc.)"
+  requirements:
+    - id: impl-1
+      description: >
+        robots.txt exists at the site root (or CMS equivalent) and uses valid
+        syntax Googlebot understands.
+    - id: impl-2
+      description: >
+        Important indexable URLs are not disallowed for Googlebot.
+    - id: impl-3
+      description: >
+        robots.txt is not used as the sole method to keep pages out of Search;
+        use noindex or password protection when removal from results is required.
+    - id: impl-4
+      description: >
+        Do not block CSS, JavaScript, or other resources required to understand
+        page meaning unless intentionally excluding non-critical decorative assets.
+    - id: impl-5
+      description: >
+        robots.txt rules are stable — not rotated frequently to reallocating crawl
+        budget.
+  steps:
+    - order: 1
+      action: >
+        Export robots.txt and map Disallow rules against priority URL inventory.
+    - order: 2
+      action: >
+        Test blocked URLs with Search Console robots.txt tester or fetch as Googlebot.
+    - order: 3
+      action: >
+        Replace robots.txt-only hiding with noindex where Search removal is needed.
+    - order: 4
+      action: >
+        Document intentional long-term blocks (admin, faceted duplicates, etc.).
+  exceptions:
+    - "Long-term disallow of admin, internal tools, or duplicate faceted URLs per Google guidance"
+    - "CMS-managed robots where direct file edit is unavailable — use platform search settings"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Parse robots.txt; cross-check disallowed paths against sitemap and
+        priority URL list; flag blocked render-critical resources.
+    - type: manual
+      description: >
+        Reviewer confirms disallow rules match documented crawl policy.
+  pass_criteria:
+    - "No priority URL disallowed unintentionally"
+    - "No robots.txt-only strategy for pages that must not appear in Search"
+    - "Render-critical resources not blocked"
+  fail_criteria:
+    - "Whole site or key sections accidentally disallowed"
+    - "Important pages blocked while still linked internally"
+    - "Search removal attempted via robots.txt alone on sensitive pages"
+
+source:
+  primary:
+    title: "Google Search Central — Introduction to robots.txt"
+    url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-003"
+      url: "research/google/RES-GOOGLE-003.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "robots-intro"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/robots/intro"
+  section: "Introduction to robots.txt"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      A robots.txt file tells search engine crawlers which URLs the crawler can
+      access on your site. This is used mainly to avoid overloading your site
+      with requests; it is not a mechanism for keeping a web page out of Google.
+    - >
+      Don't use a robots.txt file as a means to hide your web pages from Google
+      Search results.
+  notes: >
+    A disallowed URL may still appear in results without a snippet if linked
+    externally.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — robots.txt crawl access"
+    changes:
+      - "Derived from RES-GOOGLE-003"
+      - "Depends on G-007"
+
+engines:
+  - seo_audit

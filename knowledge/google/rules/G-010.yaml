@@ -1,0 +1,175 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-010 | Evidence: RES-GOOGLE-003 | Module: MOD-GOOGLE-002
+
+rule_id: "G-010"
+
+schema_version: "1.0"
+
+uuid: "40af102b-bc43-4330-da12-3456789a0010"
+
+version: "1.0.0"
+
+title: "XML sitemaps must accurately support URL discovery for important content"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - xml-sitemap
+    - url-discovery
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-007
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: false
+
+output:
+  pass_message: >
+    XML sitemap is valid, submitted, lists important URLs, excludes URLs not
+    meant for Search, and reflects recent updates via lastmod where applicable.
+  fail_message: >
+    Sitemap missing, invalid, stale, or includes URLs that should not be crawled
+    while omitting important discoverable pages.
+  recommendation: >
+    Maintain an accurate XML sitemap; include only indexable important URLs; add
+    lastmod for changed pages; complement — not replace — internal linking.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+    - "research/google/RES-GOOGLE-003.yaml"
+
+purpose:
+  summary: >
+    Sitemaps tell search engines which pages are important and provide metadata
+    such as last modification dates. They help discovery on large, new, or complex
+    sites but do not guarantee crawl or index. Sitemaps are suggestions, not
+    commands — and including unwanted URLs wastes crawl resources. This rule
+    ensures sitemaps support discovery without harming crawl efficiency.
+  outcomes:
+    - "Faster discovery of new and updated important URLs"
+    - "Reduced orphan-page risk on large or weakly linked sites"
+    - "No crawl waste from sitemap URLs that should not be indexed"
+
+implementation:
+  scope:
+    - "XML sitemaps referenced in robots.txt or Search Console"
+    - "Sitemap index files for large properties"
+  requirements:
+    - id: impl-1
+      description: >
+        A valid XML sitemap exists for properties where internal linking alone
+        may not surface all important URLs (large, new, or complex sites).
+    - id: impl-2
+      description: >
+        Sitemap lists URLs intended for discovery; excludes noindex, disallowed,
+        or non-canonical URLs not meant for Search.
+    - id: impl-3
+      description: >
+        lastmod reflects genuine content updates when used — not artificial
+        freshness churn.
+    - id: impl-4
+      description: >
+        Sitemap is kept current when new important pages publish or URLs are
+        permanently removed.
+    - id: impl-5
+      description: >
+        Internal crawlable links remain the primary navigation path; sitemap
+        supplements linking per Google guidance.
+  steps:
+    - order: 1
+      action: >
+        Generate sitemap from CMS or build pipeline including only indexable URLs.
+    - order: 2
+      action: >
+        Submit sitemap in Search Console and reference in robots.txt.
+    - order: 3
+      action: >
+        Diff sitemap against priority URL inventory monthly.
+    - order: 4
+      action: >
+        Remove deleted URLs; add new important pages within one publish cycle.
+  exceptions:
+    - "Small sites (~500 pages or fewer) with comprehensive internal linking may
+      omit sitemap if discovery is verified — document decision"
+    - "CMS auto-generated sitemaps accepted when validated accurate"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Validate XML syntax; compare sitemap URLs to crawlable indexable inventory;
+        flag noindex/disallowed URLs in sitemap.
+    - type: manual
+      description: >
+        Confirm sitemap strategy matches site size and linking architecture.
+  pass_criteria:
+    - "Sitemap valid XML and reachable"
+    - "Priority indexable URLs present in sitemap or verified internally linked"
+    - "No systematic inclusion of noindex or robots-blocked URLs"
+  fail_criteria:
+    - "Important new pages absent from sitemap and internal links for 7+ days"
+    - "Sitemap lists large volumes of non-indexable URLs"
+    - "Repeated same-day sitemap resubmission without content changes"
+
+source:
+  primary:
+    title: "Google Search Central — Learn about sitemaps"
+    url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-003"
+      url: "research/google/RES-GOOGLE-003.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — In-depth guide to how Google Search works"
+      url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "sitemaps-overview"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+  section: "Learn about sitemaps"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      A sitemap helps search engines discover URLs on your site, but it doesn't
+      guarantee that all the items in your sitemap will be crawled and indexed.
+  notes: >
+    Googlebot does not crawl everything in a sitemap immediately; sitemaps are
+    suggestions.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — XML sitemaps and URL discovery"
+    changes:
+      - "Derived from RES-GOOGLE-003"
+      - "Depends on G-007"
+
+engines:
+  - seo_audit

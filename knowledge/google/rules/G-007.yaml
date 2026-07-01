@@ -1,0 +1,180 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-007 | Evidence: RES-GOOGLE-003 | Module: MOD-GOOGLE-002
+
+rule_id: "G-007"
+
+schema_version: "1.0"
+
+uuid: "107c8d9e-8f10-4007-a789-012345670007"
+
+version: "1.0.0"
+
+title: "Important URLs must be discoverable and crawlable by Googlebot"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - url-discovery
+    - crawlability
+    - googlebot
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on: []
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Important URLs are reachable via crawlable links or sitemap, return successful
+    responses, and are not blocked from Googlebot by server, network, or
+    misconfiguration issues.
+  fail_message: >
+    One or more important URLs cannot be discovered or fetched by Googlebot due
+    to access, linking, or server availability problems.
+  recommendation: >
+    Fix server and network errors, ensure crawlable internal links to key pages,
+    submit an accurate sitemap, and resolve robots.txt blocks on pages that
+    should be crawled.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    - "research/google/RES-GOOGLE-003.yaml"
+
+purpose:
+  summary: >
+    Google discovers URLs through prior crawls, links on known pages, and
+    sitemaps — there is no central page registry. Crawling only proceeds when
+    Googlebot can access the site without server failures, network issues, or
+    unintended blocks. This foundation rule ensures important content is
+    discoverable and fetchable before robots, status-code, sitemap, or crawl-budget
+    rules are applied.
+  outcomes:
+    - "New and updated pages can enter Google's known URL set"
+    - "Reduced risk of orphan or unreachable important content"
+    - "Stable crawl access without chronic server throttling signals"
+
+implementation:
+  scope:
+    - "All URLs intended for Google Search discovery and indexing"
+    - "Homepage, hub pages, new content, and priority landing pages"
+  requirements:
+    - id: impl-1
+      description: >
+        Important pages are linked by standard crawlable <a href> links from at
+        least one other reachable page, or listed in a submitted XML sitemap.
+    - id: impl-2
+      description: >
+        Googlebot can fetch important URLs without authentication unless
+        intentionally private.
+    - id: impl-3
+      description: >
+        Server responses for important URLs avoid chronic 5xx errors; HTTP 500
+        patterns cause Googlebot to slow crawling.
+    - id: impl-4
+      description: >
+        No unintended network or DNS failures prevent Googlebot from reaching
+        the host.
+    - id: impl-5
+      description: >
+        Pages relying on JavaScript for primary content are renderable by
+        Googlebot (Google uses a recent Chrome renderer during crawl).
+  steps:
+    - order: 1
+      action: >
+        Inventory priority URLs and verify internal links or sitemap inclusion.
+    - order: 2
+      action: >
+        Test fetch with URL Inspection or server logs for Googlebot user-agent.
+    - order: 3
+      action: >
+        Monitor server error rates and host availability in Crawl Stats.
+    - order: 4
+      action: >
+        Remediate orphan pages by adding hub links or sitemap entries.
+  exceptions:
+    - "Intentionally private or authenticated areas not meant for Search"
+    - "Pages deliberately excluded via robots.txt or noindex (see G-008 and indexing rules)"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Crawl site; flag orphan important URLs, 5xx rates, DNS failures, and
+        blocked fetches.
+    - type: manual
+      description: >
+        Confirm priority URL list matches business-critical pages; review Crawl
+        Stats availability graphs.
+  pass_criteria:
+    - "100% of priority URLs reachable with 2xx from Googlebot perspective"
+    - "No chronic 5xx on priority URL patterns"
+    - "Priority URLs linked internally or present in sitemap"
+  fail_criteria:
+    - "Priority URL unreachable, orphan, or consistently 5xx"
+    - "Host availability errors blocking Googlebot access"
+    - "Important content only in JS with failed render"
+
+source:
+  primary:
+    title: "Google Search Central — In-depth guide to how Google Search works"
+    url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-003"
+      url: "research/google/RES-GOOGLE-003.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Google Search Essentials"
+      url: "https://developers.google.com/search/docs/essentials"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "how-search-works"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+  section: "Crawling"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      There isn't a central registry of all web pages, so Google must constantly
+      look for new and updated pages. This process is called "URL discovery".
+    - >
+      HTTP 500 errors mean "slow down".
+  notes: >
+    Meeting Search Essentials technical requirements does not guarantee crawl or
+    index per Google.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Foundation rule — URL discovery and crawlability"
+    changes:
+      - "Derived from RES-GOOGLE-003"
+      - "Module MOD-GOOGLE-002 foundation rule"
+
+engines:
+  - seo_audit

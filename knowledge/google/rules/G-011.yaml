@@ -1,0 +1,183 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-011 | Evidence: RES-GOOGLE-003 | Module: MOD-GOOGLE-002
+
+rule_id: "G-011"
+
+schema_version: "1.0"
+
+uuid: "51b0213c-cd54-4441-eb23-456789ab0111"
+
+version: "1.0.0"
+
+title: "Crawl budget must be managed on large or rapidly changing sites"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - crawl-budget
+    - large-sites
+    - crawl-optimization
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: medium
+
+severity: minor
+
+confidence: established
+
+rule_type: recommendation
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-007
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    URL inventory is managed for crawl efficiency: duplicates consolidated,
+    unimportant URLs blocked, soft 404s eliminated, and server capacity supports
+    Googlebot without chronic throttling.
+  fail_message: >
+    Crawl waste detected — duplicate URLs, soft 404s, low-value URL sprawl, or
+    server limits preventing important page recrawl on a qualifying site.
+  recommendation: >
+    Apply Google large-site crawl budget practices: manage URL inventory, fix
+    soft 404s, use robots.txt for long-term unimportant URLs, improve page speed,
+    and monitor Crawl Stats. Do not over-apply to small sites.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+    - "research/google/RES-GOOGLE-003.yaml"
+
+purpose:
+  summary: >
+    Crawl budget — URLs Googlebot can and wants to crawl — matters primarily for
+    large sites (1M+ pages), medium sites (10K+) with daily changes, or sites
+    with many Discovered-not-indexed URLs. Google advises managing URL inventory,
+    eliminating soft 404s, consolidating duplicates, and improving load speed.
+    Improving crawl rate is not a ranking factor. Most smaller sites need only
+    current sitemaps and index monitoring, not aggressive budget tactics.
+  outcomes:
+    - "Crawl resources focused on important unique content"
+    - "Faster recrawl of high-value updated pages on large properties"
+    - "Reduced waste from duplicate, soft 404, and low-value URL sprawl"
+
+implementation:
+  scope:
+    - "Sites meeting Google large/medium site crawl budget thresholds"
+    - "Properties with crawl efficiency or Discovered-not-indexed concerns"
+  requirements:
+    - id: impl-1
+      description: >
+        Confirm site qualifies for crawl budget optimization before applying
+        large-site tactics (avoid over-engineering small sites).
+    - id: impl-2
+      description: >
+        Consolidate duplicate content; block long-term unimportant URLs with
+        robots.txt (not temporary rotation).
+    - id: impl-3
+      description: >
+        Eliminate soft 404s and return 404/410 for permanently removed pages.
+    - id: impl-4
+      description: >
+        Do not use noindex to reallocating budget — Google still fetches before
+        dropping; prefer robots.txt for URLs never meant to be crawled.
+    - id: impl-5
+      description: >
+        Improve page load and render speed; monitor Crawl Stats for availability
+        and host load issues.
+  steps:
+    - order: 1
+      action: >
+        Assess site size and change frequency against Google crawl budget guide
+        thresholds.
+    - order: 2
+      action: >
+        Audit URL inventory for duplicates, faceted sprawl, and soft 404s.
+    - order: 3
+      action: >
+        Review Crawl Stats for host availability and overcrawling signals.
+    - order: 4
+      action: >
+        Prioritize fixes on important uncrawled URLs before global budget hacks.
+  exceptions:
+    - "Small sites with same-day crawl of new content — rule advisory only"
+    - "Sites without Discovered-not-indexed or crawl capacity issues"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Review Crawl Stats, Index Coverage, and URL inventory for qualifying sites.
+    - type: automated
+      description: >
+        Quantify duplicate clusters, soft 404 count, and disallowed-vs-indexable
+        URL ratio on large inventories.
+  pass_criteria:
+    - "Qualifying sites have documented URL inventory management"
+    - "Soft 404 count trending to zero on audited sample"
+    - "No robots.txt rotation used as temporary budget hack"
+    - "Host availability stable in Crawl Stats"
+  fail_criteria:
+    - "Large site with significant soft 404 or duplicate URL crawl waste unresolved"
+    - "Important URLs uncrawled due to uncontrolled low-value URL sprawl"
+    - "Chronic host overload throttling Googlebot without remediation plan"
+
+source:
+  primary:
+    title: "Google Search Central — Large site owner's guide to managing your crawl budget"
+    url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-003"
+      url: "research/google/RES-GOOGLE-003.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Troubleshoot Google Search crawling errors"
+      url: "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "large-site-crawl-budget"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget"
+  section: "General theory of crawling"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      The amount of time and resources that Google devotes to crawling a site is
+      commonly called the site's crawl budget.
+    - >
+      If your site does not have a large number of pages that change rapidly, or
+      if your pages seem to be crawled the same day that they are published, you
+      don't need to read this guide.
+  notes: >
+    Crawling is necessary for indexing but is not a ranking factor per Google.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — crawl budget and optimization"
+    changes:
+      - "Derived from RES-GOOGLE-003"
+      - "Depends on G-007"
+      - "Scoped as recommendation for qualifying site sizes"
+
+engines:
+  - seo_audit
