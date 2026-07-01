@@ -1,0 +1,245 @@
+# SAIKB Production Research Record — Google Domain
+# -----------------------------------------------------------------------------
+# Research ID:  RES-GOOGLE-003
+# Topic:       Google Crawling
+# Primary source: How Google Search works (crawling stage)
+# -----------------------------------------------------------------------------
+
+research_id: "RES-GOOGLE-003"
+
+title: "Google Crawling — URL discovery, crawlability, robots.txt, HTTP status codes, and crawl budget"
+
+domain: google
+
+source_type: official_guidance
+
+source:
+  title: "In-depth guide to how Google Search works"
+  url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+  authors:
+    - "Google Search Central"
+  publisher: "Google"
+  identifier: ""
+
+publication_date: null
+
+retrieved_date: "2026-07-01"
+
+document_tracking:
+  document_type: "Living Documentation"
+  version: "Current"
+  last_verified: "2026-07-01"
+  review_frequency: "Quarterly"
+
+summary: >
+  Google Search discovers URLs through prior visits, links from known pages, and
+  submitted sitemaps — there is no central registry of all web pages. Googlebot
+  fetches discovered URLs subject to algorithmic crawl scheduling, site owner
+  rules, and server responses. Crawling depends on whether Googlebot can access
+  the site; common access issues include server problems, network issues, and
+  robots.txt rules. Googlebot may slow crawling when servers return HTTP 500 errors.
+  Not every discovered URL is crawled — some are disallowed by site owners or
+  require login. robots.txt manages crawler traffic and is not a reliable method
+  to keep pages out of Google Search results; noindex or password protection are
+  appropriate for that goal. HTTP status codes affect crawl behavior: 404/410
+  signal removal, 304 can improve efficiency, 503/429 temporarily slow crawling,
+  and soft 404s (200 with error content) waste crawl resources. Crawl budget
+  applies primarily to large or rapidly changing sites; Google defines it as URLs
+  Googlebot can and wants to crawl based on crawl capacity limit and crawl
+  demand. Google does not guarantee crawling, indexing, or serving even when
+  technical requirements are met.
+
+key_findings:
+  - >
+    URL discovery: Google finds pages via prior crawls, links from known pages
+    (e.g. hub/category pages), and submitted sitemaps — not a central web registry.
+  - >
+    Googlebot uses an algorithmic process to determine which sites to crawl, how
+    often, and how many pages to fetch; it tries not to overload servers.
+  - >
+    HTTP 500 responses signal Googlebot to slow down crawling of a site.
+  - >
+    Crawling access issues commonly include server handling problems, network
+    issues, and robots.txt rules blocking Googlebot.
+  - >
+    Googlebot does not crawl all discovered URLs; disallowed or login-required
+    pages may be skipped.
+  - >
+    During crawl, Google renders pages and runs JavaScript (recent Chrome) because
+    content may depend on JS.
+  - >
+    robots.txt tells crawlers which URLs may be fetched; primary use is managing
+    crawler traffic, not keeping pages out of Search results.
+  - >
+    Blocking a page with robots.txt does not prevent URL indexing if linked
+    elsewhere; the URL may appear without a snippet. Use noindex or password
+    protection to keep pages out of Search.
+  - >
+    Do not use robots.txt to hide web pages from Search results; warning issued
+    explicitly by Google Search Central.
+  - >
+    Sitemaps help search engines discover URLs and crawl more efficiently but do
+    not guarantee all listed URLs will be crawled or indexed.
+  - >
+    Proper internal linking allows Google to discover most pages; sitemaps especially
+    help large, new, or complex sites.
+  - >
+    Return 404 or 410 for permanently removed pages; soft 404s (200 status with
+    error/missing content) waste crawl budget and should be fixed.
+  - >
+    Googlebot retries 503/429 responses for about 2 days; returning these codes
+    for more than a few days can permanently slow or stop crawling and drop URLs
+    from the index.
+  - >
+    304 Not Modified responses can reuse prior content and improve crawl efficiency.
+  - >
+    Crawl budget (crawl capacity limit + crawl demand) matters for large sites
+    (1M+ pages), medium sites (10K+) with daily changes, or sites with many
+    "Discovered - currently not indexed" URLs; most smaller sites need only
+    up-to-date sitemaps and index coverage monitoring.
+  - >
+    Crawl budget is not increased by compressing sitemaps; managing URL inventory
+    (blocking unimportant URLs, consolidating duplicates, fixing soft 404s) is the
+    primary lever site owners control.
+  - >
+    Improving crawl rate does not necessarily improve search rankings; crawling is
+    necessary for indexing but is not a ranking factor per Google.
+  - >
+    Google does not accept payment to crawl more frequently; meeting Search
+    Essentials does not guarantee crawl, index, or serve.
+
+important_quotes:
+  - quote: >
+      There isn't a central registry of all web pages, so Google must constantly
+      look for new and updated pages and add them to its list of known pages.
+      This process is called "URL discovery".
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Crawling"
+
+  - quote: >
+      Some pages are known because Google has already visited them. Other pages
+      are discovered when Google extracts a link from a known page to a new page.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Crawling"
+
+  - quote: >
+      Still other pages are discovered when you submit a list of pages (a
+      sitemap) for Google to crawl.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Crawling"
+
+  - quote: >
+      HTTP 500 errors mean "slow down".
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Crawling"
+
+  - quote: >
+      Crawling depends on whether Google's crawlers can access the site. Some
+      common issues with Googlebot accessing sites include: Problems with the
+      server handling the site; Network issues; robots.txt rules preventing
+      Googlebot's access to the page.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Crawling"
+
+  - quote: >
+      A robots.txt file tells search engine crawlers which URLs the crawler can
+      access on your site. This is used mainly to avoid overloading your site
+      with requests; it is not a mechanism for keeping a web page out of Google.
+    attribution: "Google Search Central"
+    page_or_section: "Introduction to robots.txt"
+
+  - quote: >
+      Don't use a robots.txt file as a means to hide your web pages from Google
+      Search results.
+    attribution: "Google Search Central"
+    page_or_section: "Introduction to robots.txt — What is a robots.txt file used for?"
+
+  - quote: >
+      A sitemap tells search engines which pages and files you think are important
+      in your site, and also provides valuable information about these files.
+    attribution: "Google Search Central"
+    page_or_section: "Learn about sitemaps"
+
+  - quote: >
+      A sitemap helps search engines discover URLs on your site, but it doesn't
+      guarantee that all the items in your sitemap will be crawled and indexed.
+    attribution: "Google Search Central"
+    page_or_section: "Learn about sitemaps — Do I need a sitemap?"
+
+  - quote: >
+      Return a 404 or 410 status code for permanently removed pages. Google won't
+      forget a URL that it knows about, but a 404 status code is a strong signal
+      not to crawl that URL again.
+    attribution: "Google Search Central"
+    page_or_section: "Large site owner's guide to managing your crawl budget — Best practices"
+
+  - quote: >
+      Eliminate soft 404 errors. soft 404 pages will continue to be crawled, and
+      waste your budget.
+    attribution: "Google Search Central"
+    page_or_section: "Large site owner's guide to managing your crawl budget — Best practices"
+
+  - quote: >
+      The amount of time and resources that Google devotes to crawling a site is
+      commonly called the site's crawl budget.
+    attribution: "Google Search Central"
+    page_or_section: "Large site owner's guide to managing your crawl budget — General theory of crawling"
+
+  - quote: >
+      If your site does not have a large number of pages that change rapidly, or
+      if your pages seem to be crawled the same day that they are published, you
+      don't need to read this guide.
+    attribution: "Google Search Central"
+    page_or_section: "Large site owner's guide to managing your crawl budget"
+
+  - quote: >
+      Return 503 or 429 HTTP response status codes temporarily for Googlebot
+      requests when your server is overloaded.
+    attribution: "Google Search Central"
+    page_or_section: "Troubleshoot Google Search crawling errors — Handle overcrawling"
+
+  - quote: >
+      Returning 503 or 429 for more than 2 days will cause Google to drop those
+      URLs from the index.
+    attribution: "Google Search Central"
+    page_or_section: "Troubleshoot Google Search crawling errors — Handle overcrawling"
+
+  - quote: >
+      A soft 404 error is when a URL that returns a page telling the user that
+      the page does not exist and also a 200 (success) status code.
+    attribution: "Google Search Central"
+    page_or_section: "Troubleshoot Google Search crawling errors — soft 404 errors"
+
+applicable_rules:
+  - G-007
+  - G-008
+  - G-009
+  - G-010
+  - G-011
+
+confidence: established
+
+limitations:
+  - >
+    Living Search Central documentation without a fixed publication_date;
+    publication_date is recorded as null.
+  - >
+    Crawl budget guidance is explicitly scoped to large or rapidly changing sites;
+    most sites should not over-apply crawl-budget tactics.
+  - >
+    HTTP status code behavior is summarized from Search Central crawling guides;
+    dedicated status-code tables may be updated on separate Google developer
+    properties — this record uses only developers.google.com/search/docs sources.
+  - >
+    Google does not guarantee crawl, index, or serve even when guidance is followed.
+  - >
+    Crawling is distinct from indexing; crawl success does not imply indexation.
+  - >
+    Search Console reports and URL Inspection tool are referenced in source docs
+    but are operational tools, not normative requirements.
+
+review_status: approved
+
+reviewed_by: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"

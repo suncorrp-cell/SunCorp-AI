@@ -1,0 +1,93 @@
+# SAIKB Google Domain Module — Helpful Content
+# -----------------------------------------------------------------------------
+# Module:     helpful-content
+# Domain:     google
+# File:       knowledge/google/modules/helpful-content.yaml
+#
+# Bundles research evidence and production rules derived from Google's official
+# guidance on creating helpful, reliable, people-first content.
+# -----------------------------------------------------------------------------
+
+module_id: "google-helpful-content"
+
+version: "1.0.0"
+
+title: "Google Helpful Content Module"
+
+domain: google
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+description: >
+  Operationalizes Google Search Central guidance on helpful, reliable,
+  people-first content. Covers editorial intent (people-first vs
+  search-engine-first), original value, first-hand expertise, and responsible
+  use of AI-generated content. Rules in this module are enforced by content
+  engineering and SEO audit workflows — not by runtime engines in this phase.
+
+# Canonical research evidence for this module
+research:
+  primary: "RES-GOOGLE-002"
+  related:
+    - "RES-GOOGLE-001"
+
+# Official Google Search Central sources underpinning this module
+sources:
+  - title: "Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  - title: "Google Search's guidance on generative AI content"
+    url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+  - title: "Google Search Essentials"
+    url: "https://developers.google.com/search/docs/essentials"
+
+# Production rules — ordered by dependency (parent first)
+rules:
+  - rule_id: "G-002"
+    role: foundation
+    title: "Content must be created primarily for people, not to manipulate search rankings"
+    depends_on: []
+
+  - rule_id: "G-003"
+    role: requirement
+    title: "Avoid creating search-engine-first content"
+    depends_on:
+      - "G-002"
+
+  - rule_id: "G-004"
+    role: requirement
+    title: "Provide original value beyond copying or rewriting other sources"
+    depends_on:
+      - "G-002"
+
+  - rule_id: "G-005"
+    role: requirement
+    title: "Demonstrate first-hand expertise and depth of knowledge"
+    depends_on:
+      - "G-002"
+
+  - rule_id: "G-006"
+    role: requirement
+    title: "Use AI-generated content responsibly with disclosure and user value"
+    depends_on:
+      - "G-002"
+
+# Engines that consume rules in this module (see taxonomy/engines.yaml)
+engines:
+  - seo_audit
+  - content_engineering
+
+# Taxonomy categories represented in this module
+categories:
+  - content_quality
+  - eeat_trust
+
+tags:
+  - helpful-content
+  - people-first
+  - search-engine-first
+  - original-content
+  - expertise
+  - ai-content
+  - google-search-central

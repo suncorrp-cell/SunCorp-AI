@@ -1,0 +1,169 @@
+# SAIKB Production Research Record — Google Domain
+# -----------------------------------------------------------------------------
+# Research ID:  RES-GOOGLE-002
+# Primary source: Creating helpful, reliable, people-first content
+# -----------------------------------------------------------------------------
+
+research_id: "RES-GOOGLE-002"
+
+title: "Creating helpful, reliable, people-first content — Google Search Central guidance"
+
+domain: google
+
+source_type: official_guidance
+
+source:
+  title: "Creating helpful, reliable, people-first content"
+  url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  authors:
+    - "Google Search Central"
+  publisher: "Google"
+  identifier: ""
+
+publication_date: null
+
+retrieved_date: "2026-07-01"
+
+document_tracking:
+  document_type: "Living Documentation"
+  version: "Current"
+  last_verified: "2026-07-01"
+  review_frequency: "Quarterly"
+
+summary: >
+  This Search Central guide explains how Google's automated ranking systems
+  prioritize helpful, reliable information created to benefit people rather than
+  to manipulate search engine rankings. Google provides self-assessment questions
+  across content quality, expertise, people-first intent, search-engine-first
+  warning signs, E-E-A-T, and the Who/How/Why framework. People-first content
+  serves an existing or intended audience, demonstrates first-hand expertise,
+  and leaves readers satisfied. Search-engine-first content — made primarily to
+  gain rankings — is explicitly discouraged. Original value requires substantial
+  information, analysis, and added originality beyond copying sources. For
+  automation and AI-generated content, Google advises disclosure when reasonably
+  expected, background on how AI was used, and warns that using automation
+  primarily to manipulate rankings violates spam policies. Supplemental official
+  guidance on generative AI content addresses accuracy, quality, scaled content
+  abuse, and appropriate disclosure of automated production.
+
+key_findings:
+  - >
+    Google's ranking systems prioritize helpful, reliable information created to
+    benefit people, not content created to manipulate search engine rankings.
+  - >
+    People-first content is created primarily for people; creators should confirm
+    an existing or intended audience would find the content useful when arriving
+    directly.
+  - >
+    Google lists explicit search-engine-first warning signs including content made
+    primarily to attract search visits, mass topic production, extensive automation
+    without value, thin summarization, trend-chasing, word-count targeting, niche
+    entry without expertise, fake freshness, and bulk content churn for rankings.
+  - >
+    Content should provide original information, reporting, research, or analysis;
+    substantial complete descriptions; insight beyond the obvious; and substantial
+    additional value when drawing on other sources — not copy or rewrite alone.
+  - >
+    Expertise signals include clear sourcing, author/site background, content
+    written or reviewed by demonstrable experts, and absence of easily verified
+    factual errors.
+  - >
+    People-first evaluation includes demonstrating first-hand expertise and depth
+    of knowledge from using a product, service, or visiting a place.
+  - >
+    For automation and AI-generated content: disclose when reasonably expected,
+    explain how automation was used, and explain why it was useful; using
+    automation primarily to manipulate rankings violates spam policies.
+  - >
+    Generative AI guidance states that generating many pages without adding user
+    value may violate scaled content abuse policy; focus on accuracy, quality, and
+    relevance especially when automatically generating content including metadata.
+  - >
+    SEO can help when applied to people-first content, not search-engine-first
+    content.
+
+important_quotes:
+  - quote: >
+      Google's automated ranking systems are designed to prioritize helpful,
+      reliable information that's created to benefit people, and not content
+      that's created to manipulate search engine rankings.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content"
+
+  - quote: >
+      We recommend that you focus on creating people-first content to be
+      successful with Google Search, rather than search engine-first content
+      made primarily to gain search engine rankings.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Avoid creating search engine-first content"
+
+  - quote: >
+      Is the content primarily made to attract visits from search engines?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Avoid creating search engine-first content"
+
+  - quote: >
+      Does the content provide original information, reporting, research, or
+      analysis?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Content and quality questions"
+
+  - quote: >
+      If the content draws on other sources, does it avoid simply copying or
+      rewriting those sources, and instead provide substantial additional value
+      and originality?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Content and quality questions"
+
+  - quote: >
+      Does your content clearly demonstrate first-hand expertise and a depth of
+      knowledge (for example, expertise that comes from having actually used a
+      product or service, or visiting a place)?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Focus on people-first content"
+
+  - quote: >
+      Is the use of automation, including AI-generation, self-evident to visitors
+      through disclosures or in other ways?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — How (the content was created)"
+
+  - quote: >
+      If you use automation, including AI-generation, to produce content for the
+      primary purpose of manipulating search rankings, that's a violation of our
+      spam policies.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Why (was the content created)"
+
+  - quote: >
+      Using generative AI tools or other similar tools to generate many pages
+      without adding value for users may violate Google's spam policy on scaled
+      content abuse.
+    attribution: "Google Search Central"
+    page_or_section: "Google Search's Guidance on Generative AI Content on Your Website"
+
+applicable_rules:
+  - G-003
+  - G-004
+  - G-005
+  - G-006
+
+confidence: established
+
+limitations:
+  - >
+    Living documentation without a fixed publication date; publication_date is null.
+  - >
+    Self-assessment questions are editorial guidance; affirmative answers do not
+    guarantee ranking outcomes.
+  - >
+    E-E-A-T is a conceptual framework per Google, not a specific ranking factor.
+  - >
+    Generative AI merchant and ecommerce metadata requirements apply only to
+    applicable product surfaces, not all editorial content.
+
+review_status: approved
+
+reviewed_by: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"

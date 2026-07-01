@@ -1,0 +1,174 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-005 | Evidence: RES-GOOGLE-002
+
+rule_id: "G-005"
+
+schema_version: "1.0"
+
+uuid: "e5f6a7b8-c9d0-4123-e456-789012abcdef"
+
+version: "1.0.0"
+
+title: "Demonstrate first-hand expertise and depth of knowledge"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - expertise
+    - eeat
+    - first-hand-experience
+    - helpful-content
+  language: en
+
+category: eeat_trust
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-002
+
+automation:
+  detectable: false
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Content demonstrates first-hand expertise, trustworthy presentation, and
+    review by knowledgeable authors where required.
+  fail_message: >
+    Content lacks demonstrable expertise, clear authorship, or trustworthy
+    sourcing for its topic.
+  recommendation: >
+    Add author credentials, first-hand evidence, clear sourcing, and expert review;
+    correct any easily verified factual errors before publish.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    - "research/google/RES-GOOGLE-002.yaml"
+
+purpose:
+  summary: >
+    Google evaluates whether content demonstrates first-hand expertise and depth
+    of knowledge — for example from using a product, service, or visiting a place —
+    and whether it presents information in a trustworthy way with clear sourcing,
+    author background, and expert authorship or review. This rule encodes those
+    official expertise and trust signals for SunCorp AI audits.
+  outcomes:
+    - "Stronger E-E-A-T alignment with Google Search Central guidance"
+    - "Increased user trust through visible expertise and authorship"
+    - "Reduced factual and credibility risk on YMYL and expert topics"
+
+implementation:
+  scope:
+    - "All indexable content where expertise is material to user trust"
+    - "YMYL topics receive heightened scrutiny per Google's guidance"
+  requirements:
+    - id: impl-1
+      description: >
+        Content clearly demonstrates first-hand expertise and depth of knowledge
+        where the topic requires it.
+    - id: impl-2
+      description: >
+        Information is presented with clear sourcing and evidence of expertise
+        involved in production.
+    - id: impl-3
+      description: >
+        Author or site background is available (author pages, About page) where
+        readers would expect it.
+    - id: impl-4
+      description: >
+        Content is written or reviewed by an expert or enthusiast who demonstrably
+        knows the topic well.
+    - id: impl-5
+      description: >
+        Content has no easily verified factual errors at time of publish.
+  steps:
+    - order: 1
+      action: >
+        Apply Google's expertise self-assessment questions during editorial review.
+    - order: 2
+      action: >
+        Verify bylines and author pages link to credible background on the topic.
+    - order: 3
+      action: >
+        Assign subject-matter expert review for YMYL or technical topics.
+    - order: 4
+      action: >
+        Fact-check and correct errors before publication or refresh.
+  exceptions:
+    - "Purely navigational or utility pages without expert claims"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Reviewer validates expertise questions, authorship visibility, and factual
+        accuracy using Google's expertise question set.
+  pass_criteria:
+    - "First-hand expertise demonstrated where topic requires it"
+    - "Authorship and site background visible where expected"
+    - "No easily verified factual errors in audited sample"
+    - "Expert or enthusiast review documented for specialist topics"
+  fail_criteria:
+    - "No demonstrable expertise for a topic requiring it"
+    - "Missing expected authorship or About/author background"
+    - "Easily verified factual errors present"
+    - "Topic entered without expertise primarily for search traffic"
+
+source:
+  primary:
+    title: "Google Search Central — Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-002"
+      url: "research/google/RES-GOOGLE-002.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "creating-helpful-content"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  section: "Focus on people-first content / Expertise questions"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Does your content clearly demonstrate first-hand expertise and a depth of
+      knowledge (for example, expertise that comes from having actually used a
+      product or service, or visiting a place)?
+    - >
+      Is this content written or reviewed by an expert or enthusiast who
+      demonstrably knows the topic well?
+  notes: >
+    Google states E-E-A-T is used conceptually by systems but is not itself a
+    specific ranking factor.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — first-hand expertise"
+    changes:
+      - "Derived from RES-GOOGLE-002"
+      - "Depends on G-002 people-first requirement"
+
+engines:
+  - seo_audit
+  - content_engineering

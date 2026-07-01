@@ -1,0 +1,175 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-004 | Evidence: RES-GOOGLE-002
+
+rule_id: "G-004"
+
+schema_version: "1.0"
+
+uuid: "d4e5f6a7-b8c9-4012-d345-678901abcdef"
+
+version: "1.0.0"
+
+title: "Provide original value beyond copying or rewriting other sources"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - original-content
+    - content-quality
+    - helpful-content
+  language: en
+
+category: content_quality
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-002
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Content provides original information, substantial topic coverage, and added
+    value beyond copied or rewritten sources.
+  fail_message: >
+    Content lacks originality, substantial value, or merely copies or rewrites
+    other sources without meaningful addition.
+  recommendation: >
+    Add original reporting, analysis, or comprehensive coverage; ensure drawn-on
+    sources receive substantial additional value rather than thin rewriting.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    - "research/google/RES-GOOGLE-002.yaml"
+
+purpose:
+  summary: >
+    Google asks whether content provides original information, reporting, research,
+    or analysis; a substantial, complete description; insightful analysis beyond the
+    obvious; and substantial additional value when drawing on other sources instead
+    of simply copying or rewriting them. This rule encodes those official content
+    quality expectations for SunCorp AI content audits.
+  outcomes:
+    - "Higher-quality pages that merit bookmarking, sharing, or recommendation"
+    - "Reduced thin-content and duplicate-value risk"
+    - "Stronger alignment with Google's helpful content self-assessment"
+
+implementation:
+  scope:
+    - "All indexable editorial and informational content"
+    - "Content that cites, quotes, or synthesizes third-party sources"
+  requirements:
+    - id: impl-1
+      description: >
+        Content provides original information, reporting, research, or analysis
+        where the topic warrants it.
+    - id: impl-2
+      description: >
+        Content provides a substantial, complete, or comprehensive description of
+        the topic.
+    - id: impl-3
+      description: >
+        Content provides insightful analysis or interesting information beyond the
+        obvious.
+    - id: impl-4
+      description: >
+        When drawing on other sources, content avoids simply copying or rewriting
+        those sources and instead provides substantial additional value and
+        originality.
+    - id: impl-5
+      description: >
+        Content provides substantial value when compared to other pages addressing
+        the same topic in search results.
+  steps:
+    - order: 1
+      action: >
+        Apply Google's content and quality self-assessment questions during editorial
+        review.
+    - order: 2
+      action: >
+        Compare draft content to cited sources and document added value.
+    - order: 3
+      action: >
+        Rewrite or consolidate pages that only thinly summarize external sources.
+  exceptions:
+    - "Licensed republishing with explicit rights and appropriate attribution"
+    - "Curated quote collections where originality is in curation and commentary"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Expert reviewer confirms originality and substantial added value using
+        Google's content and quality questions.
+    - type: automated
+      description: >
+        Similarity and thin-content heuristics flag candidates for human review.
+  pass_criteria:
+    - "Affirmative assessment on original information and substantial description"
+    - "When sources are used, documented substantial additional value beyond rewrite"
+    - "No unresolved thin-summary pattern across audited sample"
+  fail_criteria:
+    - "Content mainly summarizes others without adding much value"
+    - "No original information, analysis, or comprehensive coverage for the topic"
+    - "Substantial overlap with sources without meaningful addition"
+
+source:
+  primary:
+    title: "Google Search Central — Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-002"
+      url: "research/google/RES-GOOGLE-002.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "creating-helpful-content"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  section: "Content and quality questions"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Does the content provide original information, reporting, research, or
+      analysis?
+    - >
+      If the content draws on other sources, does it avoid simply copying or
+      rewriting those sources, and instead provide substantial additional value
+      and originality?
+  notes: >
+    Google also asks whether content would be bookmarked, shared, or expected in
+    a printed magazine or encyclopedia — useful secondary review prompts.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — original content value"
+    changes:
+      - "Derived from RES-GOOGLE-002"
+      - "Depends on G-002 people-first requirement"
+
+engines:
+  - seo_audit
+  - content_engineering

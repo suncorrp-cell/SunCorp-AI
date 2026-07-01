@@ -1,0 +1,194 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-006 | Evidence: RES-GOOGLE-002
+
+rule_id: "G-006"
+
+schema_version: "1.0"
+
+uuid: "f6a7b8c9-d0e1-4234-f567-890123abcdef"
+
+version: "1.0.0"
+
+title: "Use AI-generated content responsibly with disclosure and user value"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - ai-content
+    - generative-ai
+    - disclosure
+    - spam-prevention
+    - helpful-content
+  language: en
+
+category: content_quality
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-002
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    AI or automation-assisted content meets Search Essentials, adds user value,
+    includes appropriate disclosure, and is not produced primarily to manipulate
+    rankings.
+  fail_message: >
+    AI-generated content lacks disclosure, user value, quality controls, or is
+    produced primarily to manipulate search rankings.
+  recommendation: >
+    Disclose automation where reasonably expected, document how and why AI was
+    used, ensure accuracy and quality review, and avoid scaled generation without
+    user value.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    - "research/google/RES-GOOGLE-002.yaml"
+
+purpose:
+  summary: >
+    Google permits appropriate use of generative AI but states that generating many
+    pages without adding user value may violate scaled content abuse policy. When
+    automation substantially generates content, Google advises disclosure when
+    reasonably expected, background on how AI was used, and explanation of why it
+    was useful. Using automation primarily to manipulate search rankings violates
+    spam policies. This rule encodes responsible AI content practices from official
+    Search Central guidance.
+  outcomes:
+    - "Transparent AI-assisted publishing aligned with Google disclosure guidance"
+    - "Reduced scaled-content-abuse and spam-policy risk"
+    - "Maintained accuracy and quality on automatically generated content and metadata"
+
+implementation:
+  scope:
+    - "All content substantially generated or assisted by automation or AI"
+    - "Automatically generated metadata (titles, descriptions, structured data, alt text)"
+  requirements:
+    - id: impl-1
+      description: >
+        AI-assisted content must meet Google Search Essentials and spam policies,
+        including scaled content abuse rules.
+    - id: impl-2
+      description: >
+        Content must add value for users; do not generate many pages without
+        meaningful user value.
+    - id: impl-3
+      description: >
+        When automation substantially generates content, disclose use of automation
+        or AI where it would be reasonably expected by visitors.
+    - id: impl-4
+      description: >
+        Provide background on how automation or AI-generation was used and why it
+        was useful for producing the content.
+    - id: impl-5
+      description: >
+        Focus on accuracy, quality, and relevance — especially for automatically
+        generated content and metadata shown in Search.
+    - id: impl-6
+      description: >
+        Do not use automation or AI-generation primarily to manipulate search
+        rankings.
+  steps:
+    - order: 1
+      action: >
+        Inventory pages and metadata fields produced by AI or automation.
+    - order: 2
+      action: >
+        Add disclosures and process descriptions where Google's How questions apply.
+    - order: 3
+      action: >
+        Run editorial quality and fact review before publish on AI-assisted content.
+    - order: 4
+      action: >
+        Remove or rewrite scaled AI pages that do not add user value.
+  exceptions:
+    - "Minor AI-assisted editing on otherwise human-authored content where disclosure
+      is not reasonably expected and substantial generation did not occur"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Reviewer confirms Google's AI/automation How and Why questions and
+        generative AI guidance compliance.
+    - type: automated
+      description: >
+        Inventory AI-produced URLs and metadata for mandatory human disclosure review.
+  pass_criteria:
+    - "AI use disclosed where reasonably expected"
+    - "Documented how and why automation was used for substantial generation"
+    - "Human quality review completed; accuracy and relevance confirmed"
+    - "No primary purpose of manipulating search rankings"
+    - "No scaled generation without user value"
+  fail_criteria:
+    - "Substantial AI generation without disclosure where expected"
+    - "Many AI-generated pages without added user value"
+    - "Automation used primarily to manipulate rankings"
+    - "Automatically generated metadata inaccurate or irrelevant"
+
+source:
+  primary:
+    title: "Google Search Central — Google Search's guidance on generative AI content"
+    url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "Google Search Central — Creating helpful, reliable, people-first content"
+      url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      accessed: "2026-07-01"
+    - title: "SAIKB Research — RES-GOOGLE-002"
+      url: "research/google/RES-GOOGLE-002.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "using-gen-ai-content"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content"
+  section: "Google Search's guidance on generative AI content on your website"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Using generative AI tools or other similar tools to generate many pages
+      without adding value for users may violate Google's spam policy on scaled
+      content abuse.
+    - >
+      When creating content for the web, focus on accuracy, quality, and
+      relevance, especially when automatically generating the content.
+  notes: >
+    The helpful-content guide's How section requires disclosure when automation
+    substantially generates content and states ranking manipulation via automation
+    violates spam policies.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — responsible AI-generated content"
+    changes:
+      - "Derived from RES-GOOGLE-002"
+      - "Depends on G-002 people-first requirement"
+
+engines:
+  - seo_audit
+  - content_engineering

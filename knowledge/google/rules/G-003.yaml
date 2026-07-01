@@ -1,0 +1,177 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-003 | Evidence: RES-GOOGLE-002
+
+rule_id: "G-003"
+
+schema_version: "1.0"
+
+uuid: "c3d4e5f6-a7b8-4901-c234-567890abcdef"
+
+version: "1.0.0"
+
+title: "Avoid creating search-engine-first content"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - search-engine-first
+    - helpful-content
+    - content-quality
+    - spam-prevention
+  language: en
+
+category: content_quality
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-002
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Content does not exhibit unresolved search-engine-first patterns; publishing
+    intent is people-first per Google guidance.
+  fail_message: >
+    Content is made primarily to gain search engine rankings or matches Google's
+    search-engine-first warning signs.
+  recommendation: >
+    Re-evaluate content using Google's search-engine-first question set; remove
+    or rewrite pages produced for rankings, mass topics, thin summaries, or fake
+    freshness.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    - "research/google/RES-GOOGLE-002.yaml"
+
+purpose:
+  summary: >
+    Google recommends focusing on people-first content rather than search-engine-first
+    content made primarily to gain search engine rankings. Answering yes to Google's
+    search-engine-first warning questions signals content that should be reevaluated.
+    This rule operationalizes those official warning signs for SunCorp AI audits.
+  outcomes:
+    - "Reduced risk of content patterns Google explicitly discourages"
+    - "Clear remediation path for ranking-motivated publishing"
+    - "Alignment between editorial intent and Search Central guidance"
+
+implementation:
+  scope:
+    - "All indexable editorial content subject to content-quality review"
+    - "Content planning, production workflows, and refresh cycles"
+  requirements:
+    - id: impl-1
+      description: >
+        Content must not be primarily made to attract visits from search engines.
+    - id: impl-2
+      description: >
+        Avoid producing lots of content on many different topics primarily in hopes
+        that some performs well in search results.
+    - id: impl-3
+      description: >
+        Avoid extensive automation to produce content on many topics without adding
+        substantial user value.
+    - id: impl-4
+      description: >
+        Avoid mainly summarizing what others have said without adding much value.
+    - id: impl-5
+      description: >
+        Avoid writing about trending topics solely for search traffic when the
+        topic would not otherwise serve the existing audience.
+    - id: impl-6
+      description: >
+        Avoid changing page dates to seem fresh when content has not substantially
+        changed, or bulk adding/removing content primarily to manipulate freshness
+        perceptions for rankings.
+  steps:
+    - order: 1
+      action: >
+        Apply Google's search-engine-first self-assessment questions to each audited
+        page or content batch.
+    - order: 2
+      action: >
+        Document any "yes" answers and assign remediation or removal decisions.
+    - order: 3
+      action: >
+        Confirm SEO activities support people-first content discovery, not
+        search-engine-first production.
+  exceptions:
+    - "Technical or legal pages where search intent assessment is not applicable"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Reviewer completes Google's search-engine-first question checklist per
+        Google Search Central.
+    - type: automated
+      description: >
+        Flag heuristic patterns (topic sprawl, templated mass pages, date churn)
+        for mandatory human confirmation.
+  pass_criteria:
+    - "No unresolved affirmative answers to search-engine-first warning questions"
+    - "Documented confirmation that content is not primarily made for search visits"
+  fail_criteria:
+    - "Content primarily made to attract search engine visits"
+    - "Multiple unresolved search-engine-first warning signs on audited pages"
+    - "Documented production motivation is search traffic over audience need"
+
+source:
+  primary:
+    title: "Google Search Central — Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-002"
+      url: "research/google/RES-GOOGLE-002.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "creating-helpful-content"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  section: "Avoid creating search engine-first content"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      We recommend that you focus on creating people-first content to be
+      successful with Google Search, rather than search engine-first content
+      made primarily to gain search engine rankings.
+    - >
+      Is the content primarily made to attract visits from search engines?
+  notes: >
+    SEO can be helpful when applied to people-first content, not search-engine-first
+    content, per the same Search Central guide.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — avoid search-engine-first content"
+    changes:
+      - "Derived from RES-GOOGLE-002"
+      - "Depends on G-002 people-first requirement"
+
+engines:
+  - seo_audit
+  - content_engineering
