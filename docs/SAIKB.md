@@ -46,7 +46,16 @@ knowledge/
 │   └── rules/
 ├── validation/
 │   └── checklists/        # Evaluation / gate checklists
-└── experiments/           # Hypothesis and experiment records
+└── experiments/           # Governed experiment registry (EXP-*)
+
+research/                  # Evidence layer — informs rules, not enforceable
+├── templates/
+├── google/                # Google-authored research & deep analyses
+├── ai/                    # AI visibility & answer-engine research
+├── academic/              # Peer-reviewed papers & formal studies
+├── patents/               # Patent filings & claims
+├── industry/              # Vendor & conference research
+└── experiments/           # Raw experiment notes, data, post-mortems
 ```
 
 ### Naming conventions
@@ -57,9 +66,98 @@ knowledge/
 | Google source| `GS-<NNN>.yaml`      | `knowledge/google/sources/GS-001.yaml` |
 | Experiment   | `EXP-<id>.yaml`      | `knowledge/experiments/EXP-2026-001.yaml` |
 | Evaluation   | `EVAL-<id>.yaml`     | `knowledge/validation/checklists/EVAL-....yaml` |
+| Research     | `RES-<PREFIX>-<NNN>.yaml` | `research/google/RES-GOOGLE-001.yaml` |
 
 Domain prefixes will extend as new domains add rules (e.g. `T-` technical,
 `E-` eeat).
+
+## Research layer
+
+The `research/` tree stores **evidence and analysis** that supports rule authoring.
+Research documents are not loaded by enforcement engines directly; they feed
+`confidence` decisions and `source` / `google_reference` blocks on rules.
+
+| Channel | Folder | Typical content |
+| ------- | ------ | --------------- |
+| Google | `research/google/` | Search Central deep dives, Google papers |
+| AI | `research/ai/` | LLM visibility, citation, retrieval studies |
+| Academic | `research/academic/` | Peer-reviewed SEO / IR literature |
+| Patents | `research/patents/` | Search and ranking patent claims |
+| Industry | `research/industry/` | Vendor benchmarks, conference research |
+| Experiments | `research/experiments/` | Raw designs, datasets, analysis logs |
+
+**`research/experiments/` vs `knowledge/experiments/`**
+
+| Location | Role |
+| -------- | ---- |
+| `research/experiments/` | Working research — notes, data exports, exploratory results |
+| `knowledge/experiments/` | Governed registry (`EXP-*`) that may update rule `confidence` |
+
+Authoring template: `research/templates/findings_template.yaml`.
+
+### Research document schema
+
+Every research file is a single YAML document with **required top-level fields**:
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| `research_id` | string | Stable ID (`RES-GOOGLE-001`) |
+| `title` | string | Short title of the finding or study |
+| `domain` | enum | Folder channel: `google`, `ai`, `academic`, `patents`, `industry`, `experiments` |
+| `source_type` | enum | Kind of primary source (see below) |
+| `source` | object | Primary citation (`title`, `url`, `authors`, `publisher`, `identifier`) |
+| `publication_date` | date \| null | Source publish date `YYYY-MM-DD` |
+| `retrieved_date` | date | When source was last fetched or verified |
+| `summary` | string | Executive summary and SAIKB relevance |
+| `key_findings` | string[] | Distilled, actionable claims |
+| `important_quotes` | array | Verbatim excerpts with attribution |
+| `applicable_rules` | string[] | Linked rule IDs (e.g. `G-001`) |
+| `confidence` | enum | `knowledge/taxonomy/confidence.yaml` |
+| `limitations` | string[] | Known gaps or caveats |
+| `review_status` | enum | Editorial gate (see below) |
+| `reviewed_by` | string | Reviewer name or email |
+| `last_reviewed` | date | Last editorial review `YYYY-MM-DD` |
+
+#### `source_type` values
+
+| Value | Use for |
+| ----- | ------- |
+| `official_guidance` | Google Search Central, platform docs |
+| `academic_paper` | Peer-reviewed journals, arXiv |
+| `patent` | Patent filings and grants |
+| `industry_report` | Vendor research, benchmarks |
+| `conference` | Talks, proceedings, slide decks |
+| `blog` | Reputable industry blogs |
+| `dataset` | Published datasets or corpora |
+| `experiment_log` | Internal or external experiment output |
+| `internal` | SunCorp AI internal analysis |
+| `other` | Does not fit above |
+
+#### `review_status` values
+
+| Value | Meaning |
+| ----- | ------- |
+| `draft` | Work in progress |
+| `in_review` | Awaiting reviewer sign-off |
+| `approved` | Cleared for citation in rules |
+| `rejected` | Not suitable for rule evidence |
+| `archived` | Retained for history only |
+
+#### Nested object shapes
+
+```yaml
+source:
+  title: string
+  url: string
+  authors: string[]
+  publisher: string
+  identifier: string       # DOI, patent id, etc. — empty string if N/A
+
+important_quotes:
+  - quote: string
+    attribution: string
+    page_or_section: string
+```
 
 ## YAML rule schema
 
@@ -226,7 +324,8 @@ Engine would register title-tag checks from `validation.methods` where
 for brief generation — without duplicating knowledge in code.
 
 Experiments (`knowledge/experiments/`) feed back into `confidence` on rules
-when the experiment_runner engine completes a cycle.
+when the experiment_runner engine completes a cycle. Underlying evidence may
+live in `research/experiments/` and `research/<domain>/` first.
 
 ## Authoring workflow
 

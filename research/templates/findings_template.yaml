@@ -1,0 +1,82 @@
+# SAIKB Research Findings Template
+# -----------------------------------------------------------------------------
+# Copy to: research/<domain>/<RESEARCH-ID>.yaml
+# Example: research/google/RES-GOOGLE-001.yaml
+#
+# Research documents capture evidence before it becomes a rule or source.
+# File location MUST match the `domain` field (folder name under research/).
+#
+# Required fields (all top-level keys below):
+#   research_id, title, domain, source_type, source, publication_date,
+#   retrieved_date, summary, key_findings, important_quotes, applicable_rules,
+#   confidence, limitations, review_status, reviewed_by, last_reviewed
+#
+# Taxonomy references:
+#   confidence     -> knowledge/taxonomy/confidence.yaml
+#   source_type    -> see allowed values below
+#   review_status  -> see allowed values below
+#
+# Version: 1.0.0
+# -----------------------------------------------------------------------------
+
+# Stable ID: RES-<DOMAIN-PREFIX>-<NNN> (e.g. RES-GOOGLE-001)
+research_id: "RES-GOOGLE-000"
+
+title: "Short title of the research finding or study"
+
+# Must match parent folder: google | ai | academic | patents | industry | experiments
+domain: google
+
+# Type of primary source material
+source_type: official_guidance
+# official_guidance | academic_paper | patent | industry_report | conference
+# | blog | dataset | experiment_log | internal | other
+
+# Primary source citation
+source:
+  title: "Document title as published"
+  url: "https://example.com/document"
+  authors:
+    - "Author or organization name"
+  publisher: "Publisher or venue"
+  identifier: ""  # DOI, patent number, arXiv id, etc. — empty if N/A
+
+# ISO 8601 date the source was published (YYYY-MM-DD); null if unknown
+publication_date: "2026-01-01"
+
+# ISO 8601 date this research record was last fetched or verified
+retrieved_date: "2026-01-01"
+
+summary: >
+  Executive summary of the source, methodology, and why it matters for SAIKB.
+
+# Distilled claims supported by this research (bullet-ready)
+key_findings:
+  - "First testable finding relevant to SunCorp AI rules"
+  - "Second finding with actionable implication"
+
+# Verbatim excerpts worth citing in rule authoring or audits
+important_quotes:
+  - quote: "Exact quote from the source"
+    attribution: "Document section or author"
+    page_or_section: "Section name or page number"
+
+# Rule IDs this research supports (e.g. G-001); empty list if not yet mapped
+applicable_rules: []
+
+# Taxonomy: knowledge/taxonomy/confidence.yaml
+confidence: moderate
+
+# Known gaps, biases, or scope limits of this source or our interpretation
+limitations:
+  - "Study sample limited to US English SERPs"
+  - "Publication predates recent algorithm updates"
+
+# Editorial gate for research records
+review_status: draft
+# draft | in_review | approved | rejected | archived
+
+reviewed_by: ""
+
+# ISO 8601 date of last editorial review (YYYY-MM-DD)
+last_reviewed: "2026-01-01"
