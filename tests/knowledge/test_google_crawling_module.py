@@ -92,9 +92,9 @@ class TestCrawlingRegistry:
         for rule_id in CRAWLING_RULE_IDS:
             assert rule_id in registry.rule_ids
 
-    def test_registry_has_eleven_google_rules(self, registry: RuleRegistry) -> None:
+    def test_registry_has_twenty_one_google_rules(self, registry: RuleRegistry) -> None:
         google = registry.by_domain("google")
-        assert len(google) == 11
+        assert len(google) == 21
 
     def test_rules_by_category_technical_seo(self, registry: RuleRegistry) -> None:
         ids = {r.rule_id for r in registry.rules_by_category("technical_seo")}

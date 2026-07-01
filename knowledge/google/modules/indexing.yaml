@@ -1,0 +1,125 @@
+# SAIKB Google Domain Module — Indexing
+# -----------------------------------------------------------------------------
+# Module ID:   MOD-GOOGLE-003
+# File:        knowledge/google/modules/indexing.yaml
+# Domain:      google
+#
+# Bundles research evidence and planned rules for Google's indexing lifecycle:
+# indexability requirements, canonicalization, duplicate URL consolidation,
+# indexing controls (noindex), and Search Console index monitoring.
+# Rules G-012–G-016 are planned — not yet authored.
+# -----------------------------------------------------------------------------
+
+module_id: "MOD-GOOGLE-003"
+
+schema_version: "1.0"
+
+title: "Google Indexing"
+
+domain: google
+
+owner: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"
+
+description: >
+  Represents Google's indexing lifecycle, indexability requirements,
+  canonicalization, duplicate URL consolidation, indexing controls, and Search
+  Console index monitoring. This module connects research RES-GOOGLE-004 to
+  planned technical rules G-012 through G-016 for seo_audit and content
+  engineering workflows.
+
+status:
+  research: complete
+  rules: planned
+  validation: pending
+  tests: pending
+  production: false
+
+research:
+  primary: "RES-GOOGLE-004"
+  related:
+    - "RES-GOOGLE-001"
+    - "RES-GOOGLE-003"
+
+rules:
+  - rule_id: "G-012"
+    role: foundation
+    title: "Indexability Requirements"
+    status: planned
+    depends_on: []
+
+  - rule_id: "G-013"
+    role: requirement
+    title: "noindex & Indexing Controls"
+    status: planned
+    depends_on:
+      - "G-012"
+
+  - rule_id: "G-014"
+    role: requirement
+    title: "Canonical Signals"
+    status: planned
+    depends_on:
+      - "G-012"
+
+  - rule_id: "G-015"
+    role: requirement
+    title: "Duplicate URL Consolidation"
+    status: planned
+    depends_on:
+      - "G-012"
+
+  - rule_id: "G-016"
+    role: requirement
+    title: "URL Inspection & Index Monitoring"
+    status: planned
+    depends_on:
+      - "G-012"
+
+official_documents:
+  - title: "In-depth guide to how Google Search works"
+    url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Google Search technical requirements"
+    url: "https://developers.google.com/search/docs/essentials/technical"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "What is canonicalization"
+    url: "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "How to specify a canonical URL with rel=canonical and other methods"
+    url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Block Search indexing with noindex"
+    url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications"
+    url: "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Get started with Search Console"
+    url: "https://developers.google.com/search/docs/monitor-debug/search-console-start"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Ask Google to recrawl your URLs"
+    url: "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
+    cited_in: "RES-GOOGLE-004"
+
+  - title: "Troubleshoot Google Search crawling errors"
+    url: "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"
+    cited_in: "RES-GOOGLE-004"
+
+engines:
+  - seo_audit
+  - technical_audit
+  - content_engineering
+
+categories:
+  - indexability
+  - technical_seo
+  - canonicalization

@@ -1,0 +1,320 @@
+# SAIKB Production Research Record — Google Domain
+# -----------------------------------------------------------------------------
+# Research ID:  RES-GOOGLE-004
+# Topic:       Google Indexing & Indexability
+# Primary source: How Google Search works (indexing stage)
+# Supporting:   Technical requirements, canonicalization, noindex, Search Console
+# -----------------------------------------------------------------------------
+
+research_id: "RES-GOOGLE-004"
+
+title: "Google Indexing & Indexability — index eligibility, canonical selection, duplicate consolidation, noindex, and index status"
+
+domain: google
+
+source_type: official_guidance
+
+source:
+  title: "In-depth guide to how Google Search works"
+  url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+  authors:
+    - "Google Search Central"
+  publisher: "Google"
+  identifier: ""
+
+publication_date: null
+
+retrieved_date: "2026-07-01"
+
+document_tracking:
+  document_type: "Living Documentation"
+  version: "Current"
+  last_verified: "2026-07-01"
+  review_frequency: "Quarterly"
+
+summary: >
+  Google Search operates in three stages — crawling, indexing, and serving — and
+  not all pages pass through each stage. After a page is crawled, Google analyzes
+  its content and metadata during indexing and may store information in the Google
+  index. Indexing is not guaranteed even when crawling succeeds. A page is
+  technically eligible for indexing when Googlebot is not blocked, the page
+  returns HTTP 200, and it has indexable content in a supported file type that
+  does not violate spam policies — but meeting these requirements does not
+  guarantee indexing. During indexing, Google clusters duplicate or similar pages
+  and selects a canonical URL that may appear in search results; site owners can
+  signal preferences via redirects, rel=canonical, and sitemaps, but Google may
+  choose a different canonical. noindex (meta tag or X-Robots-Tag) prevents
+  indexing when Googlebot can crawl the page; robots.txt blocking prevents
+  Googlebot from seeing noindex and can leave URLs appearing without snippets.
+  Search Console's URL Inspection tool shows current index status, rendered
+  HTML, and supports recrawl requests; the Page Indexing report surfaces
+  site-wide indexing coverage. Requesting recrawl does not guarantee inclusion.
+  Google does not guarantee crawl, index, or serve even when guidance is followed.
+
+key_findings:
+  - >
+    Indexing stage: After crawling, Google processes and analyzes textual content,
+    title elements, alt attributes, images, videos, and related metadata to
+    understand what a page is about.
+  - >
+    Indexing is not guaranteed: Not every page Google processes will be indexed,
+    even when crawled successfully.
+  - >
+    Technical indexability (Search Essentials): A page is eligible when (1)
+    Googlebot is not blocked and can access the page, (2) the page returns HTTP
+    200 (client/server error pages are not indexed), and (3) the page has
+    indexable content — supported file type and no spam-policy violations.
+    Meeting these requirements does not guarantee indexing.
+  - >
+    Private or login-required pages are not crawled by Googlebot and therefore
+    not indexed through normal crawling.
+  - >
+    Pages blocked by robots.txt are unlikely to appear in Search results; use
+    Page Indexing and Crawl Stats reports plus URL Inspection to diagnose
+    blocked or inaccessible URLs.
+  - >
+    robots.txt blocking prevents Googlebot from seeing robots meta rules
+    (including noindex); indexing/serving rules on a URL require that URL to be
+    crawlable.
+  - >
+    While robots.txt can block crawling, a page URL may still appear in search
+    results without a snippet; use noindex (with crawl allowed) to prevent
+    indexing.
+  - >
+    Common indexing issues per Google include low content quality, robots meta
+    rules that disallow indexing, and site design that makes indexing difficult.
+  - >
+    Canonicalization during indexing: Google groups pages with similar primary
+    content (clustering) and selects the most representative canonical page for
+    search results; alternates may serve in specific contexts (e.g., mobile).
+  - >
+    Canonical selection factors include HTTPS vs HTTP, redirects, sitemap
+    inclusion, and rel=canonical link annotations; explicit canonical
+    preferences are hints, not rules — Google may choose a different canonical.
+  - >
+    Google uses the canonical page as the main source to evaluate content and
+    quality; search results usually point to the canonical unless a duplicate is
+    better suited for the user.
+  - >
+    Canonicalization signal strength (strongest to weakest): redirects, rel=canonical
+    annotations, sitemap inclusion; methods can stack for greater effect.
+  - >
+    Google also applies implicit canonical signals such as preferring HTTPS over
+    HTTP (unless conflicting signals) and URLs in hreflang clusters.
+  - >
+    Best practices: Do not use robots.txt for canonicalization; do not use URL
+    removal tool for canonicalization; do not specify conflicting canonicals across
+    methods; prefer rel=canonical over noindex for duplicate consolidation within
+    a site; link internally to canonical URLs.
+  - >
+    noindex (meta robots or X-Robots-Tag) drops a page from Google Search results
+    when Googlebot crawls and extracts the rule; not supported in robots.txt.
+  - >
+    noindex requires the page to be crawlable — if blocked by robots.txt, Googlebot
+    never sees noindex and the URL may still appear (e.g., when linked from
+    other sites).
+  - >
+    noindex debugging: recrawl via URL Inspection; verify HTML received by
+    Googlebot; monitor Page Indexing report for extracted noindex rules.
+  - >
+    Indexed but not visible in results can occur when content is irrelevant to
+    queries, quality is low, or robots meta rules prevent serving (distinct from
+    indexing).
+  - >
+    URL Inspection tool: provides current index status, live URL test, request
+    crawl/indexing for individual URLs, and detailed loaded-resource information.
+  - >
+    Page Indexing report (Search Console): site-wide view of indexed, excluded,
+    and error URLs; complements URL Inspection for page-level debugging.
+  - >
+    Requesting indexing via URL Inspection has quota limits; repeated requests
+    for the same URL do not speed crawling; requesting crawl does not guarantee
+    inclusion.
+  - >
+    Crawling and indexing are distinct: a URL may be crawled but not indexed;
+    Search Console crawl history does not equate to index status.
+  - >
+    soft 404 errors (200 status with not-found content) may appear in Page
+    Indexing report; fix with proper 404/410 or real content; URL Inspection
+    helps diagnose rendering failures mistaken for soft 404.
+
+important_quotes:
+  - quote: >
+      Google Search works in three stages, and not all pages make it through
+      each stage: Crawling, Indexing, Serving search results.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Introducing the three stages"
+
+  - quote: >
+      After a page is crawled, Google tries to understand what the page is
+      about. This stage is called indexing and it includes processing and
+      analyzing the textual content and key content tags and attributes.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Indexing"
+
+  - quote: >
+      Indexing isn't guaranteed; not every page that Google processes will be
+      indexed.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Indexing"
+
+  - quote: >
+      During the indexing process, Google determines if a page is a duplicate of
+      another page on the internet or canonical. The canonical is the page that
+      may be shown in search results.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Indexing"
+
+  - quote: >
+      Some common indexing issues can include: The quality of the content on page
+      is low; Robots meta rules disallow indexing; The design of the website
+      might make indexing difficult.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Indexing"
+
+  - quote: >
+      As long as your page meets the minimum technical requirements, it's eligible
+      to be indexed by Google Search: Googlebot isn't blocked; The page works,
+      meaning that Google receives an HTTP 200 (success) status code; The page
+      has indexable content. Just because a page meets these requirements doesn't
+      mean that a page will be indexed; indexing isn't guaranteed.
+    attribution: "Google Search Central"
+    page_or_section: "Google Search technical requirements"
+
+  - quote: >
+      While blocking Googlebot with a robots.txt file will prevent crawling, a
+      page's URL might still appear in search results. To instruct Google not to
+      index a page, use noindex and allow Google to crawl the URL.
+    attribution: "Google Search Central"
+    page_or_section: "Google Search technical requirements — The page has indexable content"
+
+  - quote: >
+      Canonicalization is the process of selecting the representative — canonical
+      — URL of a piece of content.
+    attribution: "Google Search Central"
+    page_or_section: "What is canonicalization"
+
+  - quote: >
+      You can indicate your preference to Google using these techniques, but
+      Google may choose a different page as canonical than you do, for various
+      reasons. That is, indicating a canonical preference is a hint, not a rule.
+    attribution: "Google Search Central"
+    page_or_section: "What is canonicalization — How Google indexes and chooses the canonical URL"
+
+  - quote: >
+      These are, in order of how strongly they can influence canonicalization:
+      Redirects; rel="canonical" link annotations; Sitemap inclusion.
+    attribution: "Google Search Central"
+    page_or_section: "How to specify a canonical URL with rel=canonical and other methods"
+
+  - quote: >
+      We don't recommend using noindex to prevent selection of a canonical page
+      within a single site, because it will completely block the page from
+      Search. rel="canonical" link annotations are the preferred solution.
+    attribution: "Google Search Central"
+    page_or_section: "How to specify a canonical URL — Best practices"
+
+  - quote: >
+      noindex is a rule set with either a meta tag or HTTP response header and
+      is used to prevent indexing content by search engines that support the
+      noindex rule, such as Google. When Googlebot crawls that page and extracts
+      the tag or header, Google will drop that page entirely from Google Search
+      results, regardless of whether other sites link to it.
+    attribution: "Google Search Central"
+    page_or_section: "Block Search indexing with noindex"
+
+  - quote: >
+      For the noindex rule to be effective, the page or resource must not be
+      blocked by a robots.txt file, and it has to be otherwise accessible to the
+      crawler. If the page is blocked by a robots.txt file or the crawler can't
+      access the page, the crawler will never see the noindex rule, and the page
+      can still appear in search results.
+    attribution: "Google Search Central"
+    page_or_section: "Block Search indexing with noindex"
+
+  - quote: >
+      If a page is disallowed from crawling through the robots.txt file, then any
+      information about indexing or serving rules will not be found and will
+      therefore be ignored. If indexing or serving rules must be followed, the
+      URLs containing those rules cannot be disallowed from crawling.
+    attribution: "Google Search Central"
+    page_or_section: "Robots meta tag specifications — Combining robots.txt rules with indexing and serving rules"
+
+  - quote: >
+      Do not show this page, media, or resource in search results. If you don't
+      specify this rule, the page, media, or resource may be indexed and shown in
+      search results.
+    attribution: "Google Search Central"
+    page_or_section: "Robots meta tag specifications — noindex rule"
+
+  - quote: >
+      The URL Inspection tool provides the current index status of website pages
+      and options to test a live URL, to ask Google to crawl a specific page,
+      and to view detailed information about the page's loaded resources and
+      other information.
+    attribution: "Google Search Central"
+    page_or_section: "Get started with Search Console — Helpful reports for web developers"
+
+  - quote: >
+      Requesting a crawl does not guarantee that inclusion in search results will
+      happen instantly or even at all. Our systems prioritize the fast inclusion
+      of high quality, useful content.
+    attribution: "Google Search Central"
+    page_or_section: "Ask Google to recrawl your URLs"
+
+  - quote: >
+      Remember the difference between crawling and indexing. This page is about
+      helping Google crawl your site efficiently, not whether the pages found
+      make it into the index.
+    attribution: "Google Search Central"
+    page_or_section: "Troubleshoot Google Search crawling errors"
+
+  - quote: >
+      Search Console might tell you that a page is indexed, but you don't see it
+      in search results. This might be because: The content on the page is
+      irrelevant to users' queries; The quality of the content is low; Robots meta
+      rules prevent serving.
+    attribution: "Google Search Central"
+    page_or_section: "How Google Search works — Serving search results"
+
+applicable_rules:
+  - G-012
+  - G-013
+  - G-014
+  - G-015
+  - G-016
+
+confidence: established
+
+limitations:
+  - >
+    Living Search Central documentation without a fixed publication_date;
+    publication_date is recorded as null.
+  - >
+    This record synthesizes multiple official Search Central documents; rule
+    authoring should cite the specific primary document for each future rule
+    (G-012–G-016).
+  - >
+    Search Console report labels (e.g., specific Page Indexing status strings)
+    are operational UI concepts; normative behavior is documented in Search
+    Central guides referenced here, not in report help text alone.
+  - >
+    Indexing eligibility (technical requirements) is necessary but not
+    sufficient for indexing; quality and relevance judgments are described at a
+    high level only in official docs.
+  - >
+    Serving in search results is a separate stage from indexing; indexed pages
+    may not rank or appear for all queries.
+  - >
+    Google does not guarantee crawl, index, or serve even when guidance is
+    followed.
+  - >
+    Crawling guidance is covered in RES-GOOGLE-003; this record focuses on
+    indexing and indexability and references crawl prerequisites only where
+    required for index control (e.g., noindex vs robots.txt).
+
+review_status: approved
+
+reviewed_by: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"

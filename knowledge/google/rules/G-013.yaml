@@ -1,0 +1,181 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-013 | Evidence: RES-GOOGLE-004 | Module: MOD-GOOGLE-003
+
+rule_id: "G-013"
+
+schema_version: "1.0"
+
+uuid: "73d2435e-ef76-4663-0d45-678901cd0013"
+
+version: "1.0.0"
+
+title: "noindex and indexing controls must be implemented correctly and crawl-accessible"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - noindex
+    - robots-meta
+    - indexing-controls
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-012
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Pages excluded from Search use crawl-accessible noindex (meta or
+    X-Robots-Tag); indexable pages lack unintended noindex; robots.txt does not
+    block Googlebot from seeing noindex on excluded URLs.
+  fail_message: >
+    noindex misapplied, blocked by robots.txt so Googlebot cannot see it, or
+    accidentally present on indexable pages.
+  recommendation: >
+    Apply noindex via meta robots or X-Robots-Tag on URLs that must not appear
+    in Search; allow Googlebot to crawl those URLs; remove robots.txt blocks on
+    noindexed pages; verify with URL Inspection.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+    - "research/google/RES-GOOGLE-004.yaml"
+
+purpose:
+  summary: >
+    noindex prevents Google from showing a page in Search when Googlebot crawls
+    and extracts the rule from a meta tag or X-Robots-Tag header. It is not
+    supported in robots.txt. For noindex to work, the URL must be crawlable —
+    robots.txt blocking prevents Googlebot from seeing the rule, and the URL may
+    still appear without a snippet. This rule ensures indexing controls match
+    Google’s documented behavior and common failure modes.
+  outcomes:
+    - "Excluded pages reliably drop from Search after crawl"
+    - "Indexable pages free of accidental noindex"
+    - "No robots.txt vs noindex conflict on controlled URLs"
+
+implementation:
+  scope:
+    - "Pages that must not appear in Google Search"
+    - "HTML pages and non-HTML resources (PDF, images) using X-Robots-Tag"
+  requirements:
+    - id: impl-1
+      description: >
+        Use meta name=robots content=noindex or X-Robots-Tag: noindex — not
+        robots.txt alone — to prevent indexing.
+    - id: impl-2
+      description: >
+        URLs with noindex must not be disallowed in robots.txt; Googlebot must
+        crawl to read the rule.
+    - id: impl-3
+      description: >
+        Do not specify noindex in robots.txt; Google does not support it there.
+    - id: impl-4
+      description: >
+        Indexable priority URLs must not carry unintended noindex or X-Robots-Tag
+        noindex.
+    - id: impl-5
+      description: >
+        After adding noindex, request recrawl via URL Inspection if rapid removal
+        is needed; allow time for natural recrawl otherwise.
+  steps:
+    - order: 1
+      action: >
+        Map exclusion policy: noindex vs password vs removal vs robots disallow
+        (crawl management only).
+    - order: 2
+      action: >
+        Audit meta robots and response headers on indexable and excluded URL sets.
+    - order: 3
+      action: >
+        Remove robots.txt disallow on URLs that require noindex to take effect.
+    - order: 4
+      action: >
+        Validate with URL Inspection HTML received and Page Indexing report.
+  exceptions:
+    - "Temporary staging noindex on pre-launch pages with documented removal plan"
+    - "googlebot-specific noindex variants when intentionally scoped"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Scan for noindex on indexable inventory; flag noindex URLs also
+        disallowed in robots.txt.
+    - type: manual
+      description: >
+        URL Inspection live test on sample excluded and indexable URLs.
+  pass_criteria:
+    - "Excluded URLs have crawlable noindex visible to Googlebot"
+    - "Zero unintended noindex on priority indexable URLs"
+    - "No robots.txt block preventing noindex discovery on controlled URLs"
+  fail_criteria:
+    - "Indexable URL has noindex without business justification"
+    - "Excluded URL blocked by robots.txt without alternate removal method"
+    - "noindex only in robots.txt (unsupported)"
+
+source:
+  primary:
+    title: "Google Search Central — Block Search indexing with noindex"
+    url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-004"
+      url: "research/google/RES-GOOGLE-004.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Robots meta tag specifications"
+      url: "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "block-indexing-noindex"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/block-indexing"
+  section: "Block Search indexing with noindex"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      For the noindex rule to be effective, the page or resource must not be
+      blocked by a robots.txt file, and it has to be otherwise accessible to the
+      crawler.
+    - >
+      When Googlebot crawls that page and extracts the tag or header, Google will
+      drop that page entirely from Google Search results.
+  notes: >
+    robots.txt disallow prevents discovery of indexing rules on that URL.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — noindex and indexing controls"
+    changes:
+      - "Derived from RES-GOOGLE-004"
+      - "Depends on G-012"
+
+engines:
+  - seo_audit

@@ -1,0 +1,186 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-015 | Evidence: RES-GOOGLE-004 | Module: MOD-GOOGLE-003
+
+rule_id: "G-015"
+
+schema_version: "1.0"
+
+uuid: "95f46570-0198-4885-2f67-890123ef0015"
+
+version: "1.0.0"
+
+title: "Duplicate URLs must be consolidated using Google's preferred canonicalization methods"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - duplicate-content
+    - canonicalization
+    - redirects
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-012
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Duplicate URL clusters are consolidated via redirects, rel=canonical, or
+    sitemap signals per Google guidance; noindex is not misused for same-site
+    duplicate selection; robots.txt is not used for canonicalization.
+  fail_message: >
+    Duplicate URLs remain unconsolidated, use anti-patterns (noindex for
+    duplicates, robots.txt canonicalization, URL removal tool), or send
+    conflicting signals.
+  recommendation: >
+    Use 301 redirects when deprecating duplicates; rel=canonical on remaining
+    variants; include canonical URLs in sitemap; stack methods for stronger
+    effect; prefer HTTPS and hreflang cluster alignment.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    - "research/google/RES-GOOGLE-004.yaml"
+
+purpose:
+  summary: >
+    Duplicate content from region variants, device URLs, protocol variants,
+    filters, or accidental copies should be consolidated so Google can group
+    signals onto one canonical URL. Google ranks consolidation methods by
+    influence: redirects strongest, then rel=canonical, then sitemap. Methods
+    can combine. Anti-patterns include robots.txt for canonicalization, URL
+    removal tool for canonicalization, noindex for same-site duplicate
+    selection, and conflicting canonicals across techniques. This rule
+    operationalizes duplicate consolidation beyond canonical hint syntax (G-014).
+  outcomes:
+    - "Link and quality signals consolidate on preferred URL"
+    - "Reduced crawl waste on duplicate variants"
+    - "Clearer metrics and user-facing URL in Search"
+
+implementation:
+  scope:
+    - "Intra-site duplicate and near-duplicate URL clusters"
+    - "Protocol, hostname, parameter, and pagination variants"
+  requirements:
+    - id: impl-1
+      description: >
+        Identify duplicate clusters and choose one canonical URL users should see
+        in Search.
+    - id: impl-2
+      description: >
+        Deprecate obsolete duplicates with permanent HTTP redirects to canonical
+        when removing variant URLs.
+    - id: impl-3
+      description: >
+        Apply rel=canonical on remaining duplicate pages pointing to canonical;
+        do not use noindex solely to pick canonical within same site.
+    - id: impl-4
+      description: >
+        List canonical URLs in XML sitemap; do not list conflicting canonical in
+        sitemap vs on-page annotation.
+    - id: impl-5
+      description: >
+        Do not use robots.txt or Search Console URL removal for canonicalization.
+    - id: impl-6
+      description: >
+        Prefer HTTPS over HTTP via redirects, canonical, or HSTS per Google
+        implicit signals guidance.
+  steps:
+    - order: 1
+      action: >
+        Crawl and cluster duplicates by content similarity and URL patterns.
+    - order: 2
+      action: >
+        Implement redirects for retired variants; rel=canonical on live duplicates.
+    - order: 3
+      action: >
+        Update sitemap to canonical URLs only for consolidated content.
+    - order: 4
+      action: >
+        Verify consolidation in URL Inspection and Page Indexing reports.
+  exceptions:
+    - "Legitimate separate pages with distinct primary content (not duplicates)"
+    - "Localized pages with translated body content — use hreflang, not dedup alone"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Detect duplicate clusters; verify redirect, canonical, or sitemap
+        consolidation; flag anti-patterns.
+    - type: manual
+      description: >
+        Sample clusters in Search Console for Google-selected canonical alignment.
+  pass_criteria:
+    - "Each audited duplicate cluster has redirect, rel=canonical, or sitemap signal"
+    - "No noindex used as primary same-site duplicate consolidation tactic"
+    - "No robots.txt canonicalization pattern on duplicate sets"
+  fail_criteria:
+    - "Large duplicate clusters with no consolidation signal"
+    - "Conflicting canonical URL in sitemap vs rel=canonical"
+    - "HTTP and HTTPS both indexable without preference signals"
+
+source:
+  primary:
+    title: "Google Search Central — How to specify a canonical URL with rel=canonical and other methods"
+    url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-004"
+      url: "research/google/RES-GOOGLE-004.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — What is canonicalization"
+      url: "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "consolidate-duplicate-urls"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+  section: "Comparison of canonicalization methods"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Redirects: A strong signal that the target of the redirect should become
+      canonical.
+    - >
+      We don't recommend using noindex to prevent selection of a canonical page
+      within a single site.
+  notes: >
+    Stacked canonicalization methods increase likelihood of preferred canonical.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — duplicate URL consolidation"
+    changes:
+      - "Derived from RES-GOOGLE-004"
+      - "Depends on G-012"
+
+engines:
+  - seo_audit

@@ -1,0 +1,183 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-017 | Evidence: RES-GOOGLE-005 | Module: MOD-GOOGLE-004
+
+rule_id: "G-017"
+
+schema_version: "1.0"
+
+uuid: "b7168792-23ba-4a07-ae89-012345670017"
+
+version: "1.0.0"
+
+title: "Title link signals must follow Google best practices for SERP display"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - title-link
+    - serp
+    - search-appearance
+    - on-page-seo
+  language: en
+
+category: on_page_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on: []
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Pages provide clear, descriptive title signals aligned with visible content
+    and language; Google is less likely to rewrite title links for common issues.
+  fail_message: >
+    Title signals are vague, boilerplate, keyword-stuffed, language-mismatched,
+    or inconsistent with on-page main title — increasing Google title rewrites.
+  recommendation: >
+    Ensure every page has a descriptive title element; make the main on-page
+    title prominent; avoid boilerplate and stuffing; match page language; align
+    with og:title when used.
+  references:
+    - "https://developers.google.com/search/docs/appearance/title-link"
+    - "research/google/RES-GOOGLE-005.yaml"
+
+purpose:
+  summary: >
+    A title link is the clickable title shown in Google Search results. Google
+    generates title links automatically from title elements, main visual titles,
+    headings, og:title, anchor text, and other sources — site owners influence
+    but do not control the displayed text. Poor signals trigger Google rewrites
+    for half-empty, obsolete, inaccurate, or boilerplate titles. This foundation
+    rule ensures title signals support accurate SERP representation alongside
+    HTML title element requirements (G-001).
+  outcomes:
+    - "Higher likelihood Google uses intended title text in results"
+    - "Clearer user click decisions from accurate title links"
+    - "Reduced duplicate or confusing titles across similar pages"
+
+implementation:
+  scope:
+    - "All indexable pages intended to appear in Google Search results"
+    - "Title element, visible H1/main title, and og:title where present"
+  requirements:
+    - id: impl-1
+      description: >
+        Every page has a descriptive, concise title element — not vague labels
+        like "Home" or "Profile" alone.
+    - id: impl-2
+      description: >
+        Main page title is visually distinct and prominent vs other headings;
+        prefer first visible h1 for primary title when applicable.
+    - id: impl-3
+      description: >
+        Title text uses same language and writing system as primary page content.
+    - id: impl-4
+      description: >
+        Avoid keyword stuffing and site-wide boilerplate titles that prevent
+        distinguishing pages.
+    - id: impl-5
+      description: >
+        Keep title elements current when page content dates or topics change;
+        avoid obsolete year-specific titles on updated pages.
+    - id: impl-6
+      description: >
+        Brand site name concisely at start or end with delimiter — not repeated
+        boilerplate on every page when multiple results may appear.
+  steps:
+    - order: 1
+      action: >
+        Audit title elements vs visible main headings for consistency.
+    - order: 2
+      action: >
+        Fix boilerplate, half-empty, and language-mismatched titles.
+    - order: 3
+      action: >
+        Compare SERP title links in Search Console / live search to on-page titles.
+    - order: 4
+      action: >
+        Request recrawl after bulk title signal corrections.
+  exceptions:
+    - "Google may still rewrite titles for query-specific relevance"
+    - "Flight price information in titles — Google may omit from title links"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Flag vague titles, stuffing patterns, title/H1 mismatch, and
+        language-script mismatches vs html lang.
+    - type: manual
+      description: >
+        Sample SERP title links vs page titles; document Google rewrites.
+  pass_criteria:
+    - "Priority URLs have descriptive non-boilerplate title elements"
+    - "Main heading visually prominent on audited sample"
+    - "Title language matches primary content language"
+  fail_criteria:
+    - "Identical boilerplate title across many distinct pages"
+    - "Title element empty or half-empty with generic site name only"
+    - "Title language mismatches page body language"
+
+source:
+  primary:
+    title: "Google Search Central — Influencing your title links in search results"
+    url: "https://developers.google.com/search/docs/appearance/title-link"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-005"
+      url: "research/google/RES-GOOGLE-005.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Visual Elements gallery of Google Search"
+      url: "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "title-link"
+  documentation_url: "https://developers.google.com/search/docs/appearance/title-link"
+  section: "Best practices for influencing title links"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Google's generation of title links on the Google Search results page is
+      completely automated.
+    - >
+      While we can't manually change title links for individual sites, we're always
+      working to make them as relevant as possible.
+  notes: >
+    Complements G-001 HTML title uniqueness; focuses on SERP title link signals.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Foundation rule — title links in search results"
+    changes:
+      - "Derived from RES-GOOGLE-005"
+      - "Module MOD-GOOGLE-004 foundation rule"
+
+engines:
+  - seo_audit
+  - content_engineering

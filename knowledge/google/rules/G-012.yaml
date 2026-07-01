@@ -1,0 +1,178 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-012 | Evidence: RES-GOOGLE-004 | Module: MOD-GOOGLE-003
+
+rule_id: "G-012"
+
+schema_version: "1.0"
+
+uuid: "62c1324d-de65-4552-fc34-567890bc0012"
+
+version: "1.0.0"
+
+title: "Pages intended for Search must meet Google's technical indexability requirements"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - indexability
+    - technical-requirements
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on: []
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Indexable URLs are not blocked from Googlebot, return HTTP 200, and contain
+    supported indexable content that does not violate spam policies.
+  fail_message: >
+    One or more URLs intended for Search fail technical indexability — blocked
+    access, error responses, or non-indexable content type.
+  recommendation: >
+    Unblock Googlebot on indexable URLs, fix 4xx/5xx on live pages, ensure
+    supported file types with meaningful content, and separate private content
+    from public indexable pages.
+  references:
+    - "https://developers.google.com/search/docs/essentials/technical"
+    - "research/google/RES-GOOGLE-004.yaml"
+
+purpose:
+  summary: >
+    Google Search technical requirements define minimum eligibility for indexing:
+    Googlebot must not be blocked, the page must return HTTP 200, and content
+    must be indexable (supported file type, not spam). Meeting these requirements
+    makes a page eligible but does not guarantee indexing — Google may still
+    decline after processing. This foundation rule ensures pages meant for Search
+    clear the technical bar before noindex, canonical, or monitoring rules apply.
+  outcomes:
+    - "Indexable URLs are technically eligible per Search Essentials"
+    - "Clear separation between public indexable and private or error pages"
+    - "Reduced false negatives from fixable technical blockers"
+
+implementation:
+  scope:
+    - "All URLs intended to appear in Google Search results"
+    - "HTML and other file types Google Search supports"
+  requirements:
+    - id: impl-1
+      description: >
+        Googlebot is not blocked from fetching URLs meant to be indexed (not
+        behind login, not disallowed by robots.txt on indexable paths).
+    - id: impl-2
+      description: >
+        URLs return HTTP 200 for successful pages; client and server error pages
+        are not treated as indexable content.
+    - id: impl-3
+      description: >
+        Content is in a file type Google Search can index and does not violate
+        spam policies.
+    - id: impl-4
+      description: >
+        Pages blocked by robots.txt that must not appear in results use noindex
+        with crawl allowed — not robots.txt alone.
+    - id: impl-5
+      description: >
+        Site design does not prevent Google from processing indexable content
+        (e.g., critical content not only in uncrawlable or unrenderable form).
+  steps:
+    - order: 1
+      action: >
+        Inventory URLs intended for Search; classify public indexable vs private.
+    - order: 2
+      action: >
+        Verify HTTP status codes and Googlebot fetch access for indexable URLs.
+    - order: 3
+      action: >
+        Cross-check Page Indexing and Crawl Stats reports for blocked URLs.
+    - order: 4
+      action: >
+        Remediate error pages, auth walls, or unsupported formats on indexable URLs.
+  exceptions:
+    - "Intentionally private, password-protected, or noindexed pages"
+    - "Staging environments blocked from Googlebot by design"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Crawl indexable URL inventory; flag non-200, robots-blocked, and
+        unsupported MIME types.
+    - type: manual
+      description: >
+        Confirm indexable URL list matches business intent; review Search Console
+        Page Indexing exclusions for technical causes.
+  pass_criteria:
+    - "100% of declared indexable URLs return 200 and are Googlebot-accessible"
+    - "No indexable URL relies solely on robots.txt block for Search removal"
+    - "Supported content types with non-spam content on indexable URLs"
+  fail_criteria:
+    - "Indexable URL returns 4xx/5xx or requires authentication"
+    - "Googlebot blocked on URL marked indexable"
+    - "Error or empty page served as indexable content"
+
+source:
+  primary:
+    title: "Google Search Central — Google Search technical requirements"
+    url: "https://developers.google.com/search/docs/essentials/technical"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-004"
+      url: "research/google/RES-GOOGLE-004.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — In-depth guide to how Google Search works"
+      url: "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "search-technical-requirements"
+  documentation_url: "https://developers.google.com/search/docs/essentials/technical"
+  section: "Google Search technical requirements"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      As long as your page meets the minimum technical requirements, it's eligible
+      to be indexed by Google Search.
+    - >
+      Just because a page meets these requirements doesn't mean that a page will be
+      indexed; indexing isn't guaranteed.
+  notes: >
+    Eligibility requires Googlebot access, HTTP 200, and indexable content.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Foundation rule — technical indexability requirements"
+    changes:
+      - "Derived from RES-GOOGLE-004"
+      - "Module MOD-GOOGLE-003 foundation rule"
+
+engines:
+  - seo_audit

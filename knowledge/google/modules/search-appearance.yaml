@@ -1,0 +1,123 @@
+# SAIKB Google Domain Module — Search Appearance
+# -----------------------------------------------------------------------------
+# Module ID:   MOD-GOOGLE-004
+# File:        knowledge/google/modules/search-appearance.yaml
+# Domain:      google
+#
+# Bundles research evidence and production rules for how Google presents indexed
+# content in Search: title links, snippets, featured snippets, image search
+# appearance, and rich results eligibility.
+# Rules G-017–G-021 are active and validated.
+# -----------------------------------------------------------------------------
+
+module_id: "MOD-GOOGLE-004"
+
+schema_version: "1.0"
+
+title: "Google Search Appearance"
+
+domain: google
+
+owner: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"
+
+description: >
+  Represents how Google presents indexed content in Search, including title
+  links, snippets, featured snippets, image search appearance, and rich results.
+  This module connects research RES-GOOGLE-005 to production rules G-017 through
+  G-021 for seo_audit, content engineering, and CTR optimization workflows.
+
+status:
+  research: complete
+  rules: complete
+  validation: complete
+  tests: complete
+  production: true
+
+research:
+  primary: "RES-GOOGLE-005"
+  related:
+    - "RES-GOOGLE-001"
+    - "RES-GOOGLE-003"
+    - "RES-GOOGLE-004"
+
+rules:
+  - rule_id: "G-017"
+    role: foundation
+    title: "Title Links"
+    status: active
+    depends_on: []
+
+  - rule_id: "G-018"
+    role: requirement
+    title: "Meta Descriptions & Search Snippets"
+    status: active
+    depends_on:
+      - "G-017"
+
+  - rule_id: "G-019"
+    role: recommendation
+    title: "Featured Snippets"
+    status: active
+    depends_on:
+      - "G-017"
+
+  - rule_id: "G-020"
+    role: requirement
+    title: "Image Search Appearance"
+    status: active
+    depends_on:
+      - "G-017"
+
+  - rule_id: "G-021"
+    role: requirement
+    title: "Rich Results Eligibility"
+    status: active
+    depends_on:
+      - "G-017"
+
+official_documents:
+  - title: "Visual Elements gallery of Google Search"
+    url: "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Influencing your title links in search results"
+    url: "https://developers.google.com/search/docs/appearance/title-link"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Control your snippets in search results"
+    url: "https://developers.google.com/search/docs/appearance/snippet"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Featured snippets and your website"
+    url: "https://developers.google.com/search/docs/appearance/featured-snippets"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Google image SEO best practices"
+    url: "https://developers.google.com/search/docs/appearance/google-images"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Introduction to structured data markup in Google Search"
+    url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "Structured data markup that Google Search supports"
+    url: "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+    cited_in: "RES-GOOGLE-005"
+
+  - title: "General structured data guidelines"
+    url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+    cited_in: "RES-GOOGLE-005"
+
+engines:
+  - seo_audit
+  - content_engineering
+  - ctr_engine
+  - ai_visibility
+
+categories:
+  - search_appearance
+  - structured_data
+  - images
+  - technical_seo

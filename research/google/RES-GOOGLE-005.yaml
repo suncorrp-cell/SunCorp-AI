@@ -1,0 +1,299 @@
+# SAIKB Production Research Record — Google Domain
+# -----------------------------------------------------------------------------
+# Research ID:  RES-GOOGLE-005
+# Topic:       Google Search Appearance
+# Primary source: Visual Elements gallery of Google Search
+# Supporting:   Title links, snippets, featured snippets, images, structured data
+# -----------------------------------------------------------------------------
+
+research_id: "RES-GOOGLE-005"
+
+title: "Google Search Appearance — title links, snippets, featured snippets, image results, and rich results eligibility"
+
+domain: google
+
+source_type: official_guidance
+
+source:
+  title: "Visual Elements gallery of Google Search"
+  url: "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+  authors:
+    - "Google Search Central"
+  publisher: "Google"
+  identifier: ""
+
+publication_date: null
+
+retrieved_date: "2026-07-01"
+
+document_tracking:
+  document_type: "Living Documentation"
+  version: "Current"
+  last_verified: "2026-07-01"
+  review_frequency: "Quarterly"
+
+summary: >
+  Google Search results are composed of visual elements — text results, rich results,
+  image results, video results, and exploration features — whose appearance varies by
+  device, locale, query, and language. Text results include attribution, title link,
+  snippet, and optional elements such as byline date, sitelinks, text result images,
+  and rich attributes powered by structured data. Title links are generated
+  automatically from sources including title elements, on-page headings, og:title,
+  anchor text, and WebSite structured data; site owners influence but do not
+  control the displayed title. Snippets are primarily generated from page content
+  and may use meta descriptions when more accurate; nosnippet and max-snippet
+  robots rules control snippet display. Featured snippets reverse the snippet/title
+  order and are algorithmically selected — sites cannot mark pages as featured
+  snippets. Image search appearance requires discoverable indexable images via HTML
+  img elements, supported formats, alt text, landing page context, and optional
+  primaryImageOfPage or og:image preferences. Rich results require valid structured
+  data meeting general and feature-specific guidelines; eligibility does not
+  guarantee display. Google does not guarantee specific appearance even when
+  best practices are followed.
+
+key_findings:
+  - >
+    Search result visual elements include text results, rich results, image results,
+    video results, and exploration features (related searches, People Also Ask).
+  - >
+    Text result components: attribution (favicon, site name, URL, breadcrumb), title
+    link, snippet, optional byline date, sitelinks group, text result image, and
+    rich attributes from structured data.
+  - >
+    Title links are critical for user click decisions; every page should have a
+    title in the title element — descriptive, concise, unique per page.
+  - >
+    Title link generation is fully automated from title elements, main visual title,
+    headings, og:title, prominent styled text, anchor text, and WebSite structured
+    data; Google may rewrite titles when inaccurate, boilerplate, half-empty,
+    obsolete, or language-mismatched.
+  - >
+    Google cannot manually change title links for individual sites; recrawl required
+    for updates (days to weeks).
+  - >
+    Title best practices: avoid keyword stuffing, repeated boilerplate titles, vague
+    descriptors ("Home", "Profile"), mismatched language/script vs page content,
+    and flight prices in title elements.
+  - >
+    Snippets are automatically created from page content emphasizing text relevant to
+    the query; different snippets may show for different searches.
+  - >
+    Google may use meta description when it better describes the page than on-page
+    content alone; meta descriptions are not guaranteed to appear.
+  - >
+    Meta description best practices: unique per page, descriptive, relevant details,
+    human-readable; avoid identical boilerplate and keyword-stuffed descriptions.
+  - >
+    nosnippet meta rule prevents all snippets (including featured); max-snippet
+    limits snippet length; data-nosnippet excludes page sections from snippets.
+  - >
+    Featured snippets show descriptive snippet first; may appear in People Also Ask;
+    selection is fully automated — you cannot mark a page as a featured snippet.
+  - >
+    Opt out of featured snippets: nosnippet blocks all snippets; max-snippet at
+    lower lengths may reduce featured snippet likelihood but is not guaranteed.
+  - >
+    Featured snippet clicks scroll to the relevant page section when supported;
+    otherwise land at page top.
+  - >
+    Image SEO: use HTML img src (not CSS-only images); supported formats include
+    BMP, GIF, JPEG, PNG, WebP, SVG, AVIF; provide src fallback with srcset/picture.
+  - >
+    Image discovery: image sitemaps can include cross-domain CDN URLs; responsive
+    image best practices recommended.
+  - >
+    Image landing page context (title, meta, surrounding text) influences image
+    search appearance; alt text is primary metadata for image understanding.
+  - >
+    Preferred image for previews: schema.org primaryImageOfPage or entity image, or
+    og:image — relevant, representative, not generic logo, avoid extreme aspect ratios.
+  - >
+    Structured data can enable rich results and Google Images badges; must follow
+    general structured data guidelines and feature-specific docs.
+  - >
+    Rich result eligibility requires all required properties for a feature; JSON-LD
+    recommended; pages with structured data must not be blocked by robots.txt or
+    noindex.
+  - >
+    Structured data must represent visible page content; hidden or misleading markup
+    is ineligible; Google does not guarantee rich result display even when valid.
+  - >
+    data-vocabulary.org markup is no longer eligible for Google rich results.
+  - >
+    Rich Results Test validates markup; Rich result status reports monitor post-deploy
+    validity.
+  - >
+    Manual actions on structured data remove rich result eligibility without
+    necessarily affecting standard web search ranking.
+
+important_quotes:
+  - quote: >
+      A title link is the title of a search result on Google Search and other
+      properties (for example, Google News) that links to the web page.
+    attribution: "Google Search Central"
+    page_or_section: "Influencing your title links in search results"
+
+  - quote: >
+      Google's generation of title links on the Google Search results page is
+      completely automated and takes into account both the content of a page and
+      references to it that appear on the web.
+    attribution: "Google Search Central"
+    page_or_section: "Influencing your title links — How title links are created"
+
+  - quote: >
+      While we can't manually change title links for individual sites, we're always
+      working to make them as relevant as possible.
+    attribution: "Google Search Central"
+    page_or_section: "Influencing your title links in search results"
+
+  - quote: >
+      A snippet is the description or summary part of search result on Google Search
+      and other properties (for example, Google News).
+    attribution: "Google Search Central"
+    page_or_section: "Control your snippets in search results"
+
+  - quote: >
+      Snippets are automatically created from page content. Snippets are designed to
+      emphasize and preview the page content that best relates to a user's specific
+      search.
+    attribution: "Google Search Central"
+    page_or_section: "Control your snippets — How snippets are created"
+
+  - quote: >
+      Google primarily uses the content on the page to automatically determine the
+      appropriate snippet. We may also use descriptive information in the meta
+      description element when it describes the page better than other parts of the
+      content.
+    attribution: "Google Search Central"
+    page_or_section: "Control your snippets in search results"
+
+  - quote: >
+      Featured snippets are special boxes where the format of a regular search
+      result is reversed, showing the descriptive snippet first.
+    attribution: "Google Search Central"
+    page_or_section: "Featured snippets and your website"
+
+  - quote: >
+      You can't. Google systems determine whether a page would make a good featured
+      snippet for a user's search request, and if so, elevates it.
+    attribution: "Google Search Central"
+    page_or_section: "Featured snippets — How can I mark my page as a featured snippet?"
+
+  - quote: >
+      Using a low max-snippet setting doesn't guarantee that Google will stop showing
+      featured snippets for your page. If you need a guaranteed solution, use the
+      nosnippet rule.
+    attribution: "Google Search Central"
+    page_or_section: "Featured snippets — Block featured snippets only"
+
+  - quote: >
+      Google Search supports images referenced in the src attribute of img in the
+      following file formats: BMP, GIF, JPEG, PNG, WebP, SVG, and AVIF.
+    attribution: "Google Search Central"
+    page_or_section: "Google image SEO best practices — Use supported image formats"
+
+  - quote: >
+      Google doesn't index CSS images.
+    attribution: "Google Search Central"
+    page_or_section: "Google image SEO best practices — Use HTML image elements"
+
+  - quote: >
+      The most important attribute when it comes to providing more metadata for an
+      image is the alt text (text that describes an image).
+    attribution: "Google Search Central"
+    page_or_section: "Google image SEO best practices — Use descriptive filenames, titles, and alt text"
+
+  - quote: >
+      Google's selection of an image preview is completely automated and takes into
+      account a number of different sources to select which image on a given page is
+      shown on Google.
+    attribution: "Google Search Central"
+    page_or_section: "Google image SEO best practices — Specify a preferred image with metadata"
+
+  - quote: >
+      Structured data is a standardized format for providing information about a page
+      and classifying the page content.
+    attribution: "Google Search Central"
+    page_or_section: "Introduction to structured data markup in Google Search"
+
+  - quote: >
+      Adding structured data can enable search results that are more engaging to users
+      and might encourage them to interact more with your website, which are called
+      rich results.
+    attribution: "Google Search Central"
+    page_or_section: "Introduction to structured data — Why add structured data"
+
+  - quote: >
+      Google uses structured data to understand the content on the page and show that
+      content in a richer appearance in search results, which is called a rich result.
+    attribution: "Google Search Central"
+    page_or_section: "Structured data markup that Google Search supports"
+
+  - quote: >
+      Google does not guarantee that your structured data will show up in search
+      results, even if your page is marked up correctly according to the Rich Results
+      Test.
+    attribution: "Google Search Central"
+    page_or_section: "General structured data guidelines"
+
+  - quote: >
+      Using structured data enables a feature to be present, it does not guarantee
+      that it will be present.
+    attribution: "Google Search Central"
+    page_or_section: "General structured data guidelines"
+
+  - quote: >
+      Don't mark up content that is not visible to readers of the page.
+    attribution: "Google Search Central"
+    page_or_section: "General structured data guidelines — Quality guidelines"
+
+  - quote: >
+      A rich result is a result that typically relies on structured data in the
+      markup of your page to display graphical elements or interactive experiences.
+    attribution: "Google Search Central"
+    page_or_section: "Visual Elements gallery — Anatomy of a Google Search results page"
+
+  - quote: >
+      Rich attributes are one or more lines of additional information about the web
+      page, such as review stars and recipe information. This information is typically
+      powered by structured data, provided by you.
+    attribution: "Google Search Central"
+    page_or_section: "Visual Elements gallery — Text result — Rich attributes"
+
+applicable_rules:
+  - G-017
+  - G-018
+  - G-019
+  - G-020
+  - G-021
+
+confidence: established
+
+limitations:
+  - >
+    Living Search Central documentation without a fixed publication_date;
+    publication_date is recorded as null.
+  - >
+    Actual SERP appearance varies by query, device, locale, and language; this
+    record documents Google's guidance, not deterministic display rules.
+  - >
+    Ranking and relevance algorithms are out of scope; this record covers appearance
+    elements and eligibility, not ranking factors.
+  - >
+    Video result appearance is referenced in the Visual Elements gallery but not
+    deeply researched here; future rules may extend to video-specific docs.
+  - >
+    Case studies cited in structured data intro (Rotten Tomatoes, Food Network, etc.)
+    are Google's published examples, not independent verification.
+  - >
+    Google does not guarantee title links, snippets, featured snippets, image previews,
+    or rich results even when best practices are followed.
+  - >
+    Indexing and crawl prerequisites for appearance are covered in RES-GOOGLE-003
+    and RES-GOOGLE-004; this record assumes pages are crawlable and indexable.
+
+review_status: approved
+
+reviewed_by: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"

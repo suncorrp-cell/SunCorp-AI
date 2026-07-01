@@ -1,0 +1,193 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-021 | Evidence: RES-GOOGLE-005 | Module: MOD-GOOGLE-004
+
+rule_id: "G-021"
+
+schema_version: "1.0"
+
+uuid: "f15a2b36-67fe-4e4b-e22d-456789ab0021"
+
+version: "1.0.0"
+
+title: "Structured data must meet Google rich results eligibility guidelines"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - structured-data
+    - rich-results
+    - schema-org
+    - search-appearance
+  language: en
+
+category: structured_data
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-017
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Structured data is valid, complete for required properties, visible-content
+    aligned, crawlable, and passes Rich Results Test on priority templates.
+  fail_message: >
+    Structured data missing required fields, misleading, hidden, blocked from
+    crawl, or ineligible for rich results per Google guidelines.
+  recommendation: >
+    Implement JSON-LD on pages it describes; include all required properties;
+    match visible content; validate with Rich Results Test; monitor Rich result
+    status reports; use feature-specific docs from Search gallery.
+  references:
+    - "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+    - "research/google/RES-GOOGLE-005.yaml"
+
+purpose:
+  summary: >
+    Rich results rely on structured data that Google uses to display enhanced
+    search appearances (rich attributes, badges, interactive features). Eligibility
+    requires valid markup in JSON-LD, Microdata, or RDFa; all required properties
+    for the feature; content visible on the page; no spam or misleading data;
+    and pages not blocked by robots.txt or noindex. Google does not guarantee
+    rich result display even when valid. data-vocabulary.org is ineligible.
+    Manual actions remove rich eligibility without necessarily affecting web ranking.
+  outcomes:
+    - "Eligible rich result features for implemented templates"
+    - "Accurate enhanced SERP presentation aligned with page content"
+    - "Early detection of markup errors before deployment"
+
+implementation:
+  scope:
+    - "Page templates with rich result features (Article, Product, FAQ, etc.)"
+    - "JSON-LD preferred per Google recommendation"
+  requirements:
+    - id: impl-1
+      description: >
+        Structured data on the page that it describes; not on blank placeholder pages.
+    - id: impl-2
+      description: >
+        All required properties for the target rich result type per Google
+        feature documentation.
+    - id: impl-3
+      description: >
+        Marked-up content matches user-visible page content — no hidden or
+        misleading fields.
+    - id: impl-4
+      description: >
+        Structured data pages crawlable and indexable — not blocked by robots.txt
+        or noindex.
+    - id: impl-5
+      description: >
+        Image URLs in structured data are crawlable and indexable.
+    - id: impl-6
+      description: >
+        Validate with Rich Results Test in development; monitor Rich result
+        status reports after deployment.
+    - id: impl-7
+      description: >
+        Use schema.org types per Google Search Central docs — not legacy
+        data-vocabulary.org markup.
+  steps:
+    - order: 1
+      action: >
+        Select rich result features from Google structured data gallery matching
+        content types.
+    - order: 2
+      action: >
+        Implement JSON-LD with required and high-value recommended properties.
+    - order: 3
+      action: >
+        Run Rich Results Test on staging URLs before launch.
+    - order: 4
+      action: >
+        Monitor Search Console Rich result reports and Manual Actions.
+  exceptions:
+    - "Pages without applicable rich result types — rule N/A"
+    - "Experimental features not in Google gallery — out of scope"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Rich Results Test API or batch validation; required property checks per
+        type; detect noindex/robots block on markup pages.
+    - type: manual
+      description: >
+        Compare visible page content to JSON-LD on template samples; review
+        manual actions report.
+  pass_criteria:
+    - "Priority templates pass Rich Results Test without errors"
+    - "Required properties present per feature docs"
+    - "No manual action on structured data in Search Console"
+  fail_criteria:
+    - "Required properties missing on live templates"
+    - "Structured data describes content not visible on page"
+    - "Rich result pages blocked by noindex or robots.txt"
+
+source:
+  primary:
+    title: "Google Search Central — General structured data guidelines"
+    url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-005"
+      url: "research/google/RES-GOOGLE-005.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Introduction to structured data markup"
+      url: "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Structured data markup Google Search supports"
+      url: "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "structured-data-guidelines"
+  documentation_url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+  section: "General structured data guidelines"
+  guideline_type: official
+  applies_to:
+    - web_search
+    - rich_results
+  excerpts:
+    - >
+      Google does not guarantee that your structured data will show up in search
+      results, even if your page is marked up correctly according to the Rich
+      Results Test.
+    - >
+      Don't mark up content that is not visible to readers of the page.
+  notes: >
+    Eligibility enables features; display remains algorithmically determined.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — rich results eligibility"
+    changes:
+      - "Derived from RES-GOOGLE-005"
+      - "Depends on G-017"
+
+engines:
+  - seo_audit
+  - schema_validator

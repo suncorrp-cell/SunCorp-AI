@@ -1,0 +1,189 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-016 | Evidence: RES-GOOGLE-004 | Module: MOD-GOOGLE-003
+
+rule_id: "G-016"
+
+schema_version: "1.0"
+
+uuid: "a6057681-12a9-4996-3078-901234f00016"
+
+version: "1.0.0"
+
+title: "Index status must be monitored and debugged with Search Console URL Inspection"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - search-console
+    - url-inspection
+    - index-monitoring
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: medium
+
+severity: minor
+
+confidence: established
+
+rule_type: recommendation
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-012
+
+automation:
+  detectable: false
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Search Console Page Indexing and URL Inspection are used to monitor index
+    coverage, debug page-level status, and request recrawl when needed without
+    over-relying on repeated indexing requests.
+  fail_message: >
+    Index issues undiagnosed — no Search Console monitoring, crawl vs index
+    conflated, or repeated URL Inspection requests without fixes.
+  recommendation: >
+    Review Page Indexing report monthly and after major changes; use URL
+    Inspection for page-level debugging, rendered HTML, and single-URL recrawl;
+    understand indexing is not guaranteed after request.
+  references:
+    - "https://developers.google.com/search/docs/monitor-debug/search-console-start"
+    - "research/google/RES-GOOGLE-004.yaml"
+
+purpose:
+  summary: >
+    Crawling and indexing are distinct — a crawled URL may not be indexed.
+    Search Console provides site-wide Page Indexing (Index Coverage) reporting
+    and page-level URL Inspection for current index status, live URL tests,
+    rendered HTML, and recrawl requests. Requesting indexing does not guarantee
+    inclusion and has quota limits. Indexed pages may still not appear in results
+    due to relevance, quality, or serving rules. This rule establishes operational
+    monitoring practices for index health.
+  outcomes:
+    - "Timely detection of indexing exclusions and errors"
+    - "Page-level root-cause analysis via URL Inspection"
+    - "Appropriate use of recrawl requests after substantive fixes"
+
+implementation:
+  scope:
+    - "Verified Search Console properties for production sites"
+    - "Priority URLs and post-launch or migration pages"
+  requirements:
+    - id: impl-1
+      description: >
+        Maintain verified Search Console access for properties under audit.
+    - id: impl-2
+      description: >
+        Review Page Indexing report regularly for errors, warnings, and excluded
+        URLs affecting priority content.
+    - id: impl-3
+      description: >
+        Use URL Inspection to debug individual URLs — index status, HTTP code,
+        rendered HTML, and resources loaded.
+    - id: impl-4
+      description: >
+        Request indexing via URL Inspection only after fixing underlying issues;
+        respect quota; avoid repeated requests for same URL expecting faster crawl.
+    - id: impl-5
+      description: >
+        Distinguish indexed-but-not-visible (relevance, quality, serving rules)
+        from not-indexed technical causes.
+    - id: impl-6
+      description: >
+        After noindex or canonical changes, verify Googlebot-received HTML via
+        URL Inspection before assuming effect.
+  steps:
+    - order: 1
+      action: >
+        Verify site ownership in Search Console if not already configured.
+    - order: 2
+      action: >
+        Baseline Page Indexing report; export priority URL index statuses.
+    - order: 3
+      action: >
+        URL Inspection on failed or excluded priority URLs; inspect rendered HTML.
+    - order: 4
+      action: >
+        Fix root cause; request recrawl once per URL when appropriate.
+    - order: 5
+      action: >
+        Re-check status after crawl window (days to weeks per Google).
+  exceptions:
+    - "Sites without Search Console access — document alternative log review only"
+    - "Low-traffic static sites with stable index — reduced review frequency"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Confirm Search Console monitoring cadence; sample URL Inspection on
+        priority URLs; track Page Indexing trend after fixes.
+    - type: automated
+      description: >
+        Where API available, export index coverage metrics; flag priority URLs
+        with not-indexed status in reports.
+  pass_criteria:
+    - "Search Console verified and Page Indexing reviewed within last 30 days"
+    - "Priority URL index issues have URL Inspection diagnosis documented"
+    - "No repeated recrawl requests without intervening fixes"
+  fail_criteria:
+    - "Priority URLs excluded from index with no Search Console investigation"
+    - "Crawl assumed equal to index without verification"
+    - "Indexed status claimed without checking serving visibility context"
+
+source:
+  primary:
+    title: "Google Search Central — Get started with Search Console"
+    url: "https://developers.google.com/search/docs/monitor-debug/search-console-start"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-004"
+      url: "research/google/RES-GOOGLE-004.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Ask Google to recrawl your URLs"
+      url: "https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "search-console-start"
+  documentation_url: "https://developers.google.com/search/docs/monitor-debug/search-console-start"
+  section: "Helpful reports for web developers"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      The URL Inspection tool provides the current index status of website pages
+      and options to test a live URL, to ask Google to crawl a specific page.
+    - >
+      Requesting a crawl does not guarantee that inclusion in search results will
+      happen instantly or even at all.
+  notes: >
+    Page Indexing report provides site-wide coverage complementing URL Inspection.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — URL Inspection and index monitoring"
+    changes:
+      - "Derived from RES-GOOGLE-004"
+      - "Depends on G-012"
+      - "Scoped as recommendation for operational monitoring"
+
+engines:
+  - seo_audit

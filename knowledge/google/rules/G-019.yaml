@@ -1,0 +1,179 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-019 | Evidence: RES-GOOGLE-005 | Module: MOD-GOOGLE-004
+
+rule_id: "G-019"
+
+schema_version: "1.0"
+
+uuid: "d9380914-45dc-4c29-c00b-234567890019"
+
+version: "1.0.0"
+
+title: "Featured snippet eligibility and opt-out must be managed intentionally"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - featured-snippets
+    - people-also-ask
+    - search-appearance
+    - serp
+  language: en
+
+category: snippet_ctr
+
+priority: medium
+
+severity: minor
+
+confidence: established
+
+rule_type: recommendation
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-017
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Featured snippet policy is documented; content structured for clarity where
+    desired; opt-out via nosnippet or max-snippet applied only when intentional.
+  fail_message: >
+    Unintended featured snippet exposure, or ineffective opt-out (max-snippet
+    without guaranteed nosnippet when removal required).
+  recommendation: >
+    Structure answer content clearly if featured snippets are desired; use
+    nosnippet to block all snippets including featured; use progressively lower
+    max-snippet only to experiment — not as guaranteed featured opt-out.
+  references:
+    - "https://developers.google.com/search/docs/appearance/featured-snippets"
+    - "research/google/RES-GOOGLE-005.yaml"
+
+purpose:
+  summary: >
+    Featured snippets reverse the usual result format (snippet before title) and
+    may appear in People Also Ask. Google selects featured snippets algorithmically
+    — sites cannot mark pages for featured status. Opt-out options: nosnippet
+    blocks all snippets (guaranteed); max-snippet at low values may reduce but
+    not guarantee featured snippet exclusion. Clicks scroll to the cited section
+    when technology supports it. This rule documents intentional featured snippet
+    strategy and correct opt-out mechanics.
+  outcomes:
+    - "Clear business policy on featured snippet participation"
+    - "Correct nosnippet when guaranteed snippet removal is required"
+    - "Answer-form content available where featured visibility is desired"
+
+implementation:
+  scope:
+    - "Pages with FAQ, how-to, definition, or list content"
+    - "Robots meta snippet controls on sensitive or licensed content"
+  requirements:
+    - id: impl-1
+      description: >
+        Document whether the property seeks or avoids featured snippet visibility.
+    - id: impl-2
+      description: >
+        Do not attempt to mark pages as featured snippets — selection is automated.
+    - id: impl-3
+      description: >
+        Use nosnippet when guaranteed removal from featured and regular snippets
+        is required.
+    - id: impl-4
+      description: >
+        Use max-snippet reduction only as experimental featured reduction — not
+        as sole compliance control when guaranteed opt-out is needed.
+    - id: impl-5
+      description: >
+        Where featured snippets are desired, provide clear concise answer content
+        immediately visible on page (not hidden behind tabs or JS-only reveal).
+  steps:
+    - order: 1
+      action: >
+        Identify pages currently showing as featured snippets in Search Console.
+    - order: 2
+      action: >
+        Apply nosnippet to pages requiring guaranteed exclusion.
+    - order: 3
+      action: >
+        For desired visibility, structure headings and paragraphs as direct answers.
+    - order: 4
+      action: >
+        Ensure deep-link anchor targets exist for sections cited in snippets.
+  exceptions:
+    - "Properties with no featured snippet traffic — rule advisory only"
+    - "Licensed content with contractual snippet restrictions"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Review featured snippet appearances; verify nosnippet on opt-out pages
+        via URL Inspection.
+    - type: automated
+      description: >
+        Flag pages with max-snippet but no documented policy; detect nosnippet
+        on indexable content requiring snippets.
+  pass_criteria:
+    - "Featured snippet policy documented for property"
+    - "Opt-out pages use nosnippet when guaranteed exclusion required"
+    - "Answer content visible without JS-only hiding on target FAQ pages"
+  fail_criteria:
+    - "Guaranteed opt-out attempted via max-snippet alone on sensitive content"
+    - "Featured snippet desired but content hidden in non-visible expandable sections"
+    - "Contradictory nosnippet on pages meant to earn snippets"
+
+source:
+  primary:
+    title: "Google Search Central — Featured snippets and your website"
+    url: "https://developers.google.com/search/docs/appearance/featured-snippets"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-005"
+      url: "research/google/RES-GOOGLE-005.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Visual Elements gallery of Google Search"
+      url: "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "featured-snippets"
+  documentation_url: "https://developers.google.com/search/docs/appearance/featured-snippets"
+  section: "Featured snippets and your website"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      You can't. Google systems determine whether a page would make a good featured
+      snippet for a user's search request, and if so, elevates it.
+    - >
+      If you need a guaranteed solution, use the nosnippet rule.
+  notes: >
+    Featured snippets may also surface in People Also Ask exploration features.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — featured snippets policy and opt-out"
+    changes:
+      - "Derived from RES-GOOGLE-005"
+      - "Depends on G-017"
+      - "Scoped as recommendation"
+
+engines:
+  - seo_audit

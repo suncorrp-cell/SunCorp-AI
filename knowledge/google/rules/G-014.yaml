@@ -1,0 +1,182 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-014 | Evidence: RES-GOOGLE-004 | Module: MOD-GOOGLE-003
+
+rule_id: "G-014"
+
+schema_version: "1.0"
+
+uuid: "84e3546f-f087-4774-1e56-789012de0014"
+
+version: "1.0.0"
+
+title: "Canonical preferences must be signaled consistently as hints to Google"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - canonical
+    - canonicalization
+    - rel-canonical
+    - technical-seo
+  language: en
+
+category: technical_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-012
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Canonical preferences are declared via consistent redirects, rel=canonical,
+    or sitemap signals without conflicting hints; internal links point to
+    preferred canonical URLs.
+  fail_message: >
+    Missing, conflicting, or invalid canonical signals; Google may select a
+    different canonical than intended.
+  recommendation: >
+    Pick one canonical URL per content cluster; use absolute rel=canonical in
+    HTML head or HTTP header; align redirects and sitemap; link internally to
+    canonicals; accept Google may override hints.
+  references:
+    - "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+    - "research/google/RES-GOOGLE-004.yaml"
+
+purpose:
+  summary: >
+    During indexing Google clusters similar pages and selects a canonical URL that
+    may appear in results. Site owners can signal preference via redirects
+    (strongest), rel=canonical annotations, and sitemap inclusion (weakest) —
+    but these are hints, not rules; Google may choose differently. Consistent
+    signals help consolidate evaluation and linking equity. This rule governs
+    correct canonical hint implementation distinct from duplicate consolidation
+    tactics in G-015.
+  outcomes:
+    - "Clear canonical preference per duplicate or variant cluster"
+    - "Consolidated signals for content quality evaluation"
+    - "Reduced user confusion from competing URL variants in results"
+
+implementation:
+  scope:
+    - "Duplicate and variant URL groups (HTTP/HTTPS, www, parameters, mobile)"
+    - "HTML and non-HTML resources with HTTP canonical headers"
+  requirements:
+    - id: impl-1
+      description: >
+        Each indexable content cluster has one designated canonical URL documented
+        in site architecture.
+    - id: impl-2
+      description: >
+        rel=canonical uses absolute URLs in HTML head or HTTP Link header;
+        avoid conflicting canonicals across methods for the same page.
+    - id: impl-3
+      description: >
+        Do not use URL fragments as canonical; Google generally does not support
+        fragment canonicals.
+    - id: impl-4
+      description: >
+        Internal links reference canonical URLs, not duplicate variants.
+    - id: impl-5
+      description: >
+        For JavaScript-rendered pages, canonical is present in initial HTML or
+        stably injected without contradictory changes.
+    - id: impl-6
+      description: >
+        With hreflang, specify canonical in the same language or best substitute.
+  steps:
+    - order: 1
+      action: >
+        Map URL variant clusters and assign preferred canonical per cluster.
+    - order: 2
+      action: >
+        Implement rel=canonical on duplicates pointing to canonical; verify absolute URLs.
+    - order: 3
+      action: >
+        Align permanent redirects where deprecating variant URLs.
+    - order: 4
+      action: >
+        Audit internal links and sitemap entries for canonical consistency.
+  exceptions:
+    - "Google may select alternate canonical for user context (e.g., mobile)"
+    - "Small sites with single URL per page and no variants — document N/A"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Detect rel=canonical, redirect chains, and conflicting signals per
+        cluster; flag relative or fragment canonicals.
+    - type: manual
+      description: >
+        URL Inspection canonical Google selected vs declared preference on samples.
+  pass_criteria:
+    - "Each variant cluster has consistent canonical hint (redirect, link, or sitemap)"
+    - "No conflicting canonical URLs across methods for same page"
+    - "Internal links target canonical URLs on audited sample"
+  fail_criteria:
+    - "Duplicate cluster with no canonical signal and multiple indexable variants"
+    - "Conflicting rel=canonical vs redirect target"
+    - "Canonical points to non-200 or noindex URL without intent"
+
+source:
+  primary:
+    title: "Google Search Central — What is canonicalization"
+    url: "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-004"
+      url: "research/google/RES-GOOGLE-004.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — How to specify a canonical URL"
+      url: "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "canonicalization"
+  documentation_url: "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+  section: "How Google indexes and chooses the canonical URL"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Indicating a canonical preference is a hint, not a rule.
+    - >
+      Google uses the canonical page as the main source to evaluate content and
+      quality.
+  notes: >
+    Signal strength order: redirects, rel=canonical, sitemap inclusion.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — canonical signals"
+    changes:
+      - "Derived from RES-GOOGLE-004"
+      - "Depends on G-012"
+
+engines:
+  - seo_audit

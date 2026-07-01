@@ -1,0 +1,181 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-018 | Evidence: RES-GOOGLE-005 | Module: MOD-GOOGLE-004
+
+rule_id: "G-018"
+
+schema_version: "1.0"
+
+uuid: "c8279803-34cb-4b18-bf9a-123456780018"
+
+version: "1.0.0"
+
+title: "Meta descriptions and on-page content must support quality search snippets"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - meta-description
+    - snippet
+    - search-appearance
+    - serp
+  language: en
+
+category: snippet_ctr
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-017
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Pages have unique, descriptive meta descriptions or strong on-page content
+    for snippet generation; nosnippet is applied only where intended.
+  fail_message: >
+    Duplicate or keyword-stuffed meta descriptions, missing descriptions on
+    priority pages, or unintended nosnippet blocking snippets.
+  recommendation: >
+    Write unique meta descriptions per page summarizing content; ensure on-page
+    text supports query-relevant snippets; use nosnippet only when deliberately
+    hiding snippets.
+  references:
+    - "https://developers.google.com/search/docs/appearance/snippet"
+    - "research/google/RES-GOOGLE-005.yaml"
+
+purpose:
+  summary: >
+    Snippets are the description portion of search results, primarily generated
+    from page content with emphasis on text relevant to each query. Google may
+    use meta description when it better describes the page than extracted
+    content alone — but meta descriptions are not guaranteed to display. Snippets
+    vary by search. This rule ensures pages provide quality snippet source
+    material and intentional snippet control via robots meta rules.
+  outcomes:
+    - "More informative SERP snippets for priority pages"
+    - "Reduced duplicate snippet text across URLs"
+    - "Intentional snippet visibility policy applied consistently"
+
+implementation:
+  scope:
+    - "Indexable HTML pages appearing in Google Search"
+    - "Meta description elements and primary visible content"
+  requirements:
+    - id: impl-1
+      description: >
+        Priority pages have unique meta descriptions accurately summarizing
+        page-specific content — not identical site-wide boilerplate.
+    - id: impl-2
+      description: >
+        Meta descriptions are human-readable pitches with relevant details (e.g.,
+        product facts, dates, location) — not keyword lists.
+    - id: impl-3
+      description: >
+        On-page content is substantive enough for Google to generate query-relevant
+        snippets when meta description is absent or not used.
+    - id: impl-4
+      description: >
+        nosnippet applied only on pages that must not show any snippet; use
+        data-nosnippet to exclude specific sections only when needed.
+    - id: impl-5
+      description: >
+        max-snippet used only with documented intent to limit snippet length.
+  steps:
+    - order: 1
+      action: >
+        Inventory meta descriptions on priority URLs; flag duplicates and empties.
+    - order: 2
+      action: >
+        Rewrite boilerplate or keyword-stuffed descriptions page-by-page.
+    - order: 3
+      action: >
+        Audit nosnippet/max-snippet on indexable vs intentionally hidden pages.
+    - order: 4
+      action: >
+        Review live snippets for top queries in Search Console performance data.
+  exceptions:
+    - "Large catalogs may use programmatic descriptions if human-readable and diverse"
+    - "Google may ignore meta description when on-page content is more relevant"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Detect duplicate meta descriptions, keyword-stuffed patterns, missing
+        descriptions on priority URLs, and nosnippet on indexable pages.
+    - type: manual
+      description: >
+        Compare SERP snippets for sample queries vs meta and on-page content.
+  pass_criteria:
+    - "Priority URLs have unique non-stuffed meta descriptions or strong content"
+    - "No unintended nosnippet on indexable priority pages"
+    - "Meta description accurately reflects page on 5% sample review"
+  fail_criteria:
+    - "Site-wide identical meta description on distinct indexable pages"
+    - "Keyword-list meta descriptions without readable summary"
+    - "Priority page missing description and thin on-page snippet source"
+
+source:
+  primary:
+    title: "Google Search Central — Control your snippets in search results"
+    url: "https://developers.google.com/search/docs/appearance/snippet"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-005"
+      url: "research/google/RES-GOOGLE-005.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Robots meta tag specifications"
+      url: "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "search-snippets"
+  documentation_url: "https://developers.google.com/search/docs/appearance/snippet"
+  section: "How snippets are created"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      Snippets are automatically created from page content. Snippets are designed
+      to emphasize and preview the page content that best relates to a user's
+      specific search.
+    - >
+      Google sometimes uses the meta description HTML element if it might give
+      users a more accurate description of the page than content taken directly
+      from the page.
+  notes: >
+    Snippet text may differ per query; meta description is not guaranteed.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — meta descriptions and search snippets"
+    changes:
+      - "Derived from RES-GOOGLE-005"
+      - "Depends on G-017"
+
+engines:
+  - seo_audit
+  - content_engineering

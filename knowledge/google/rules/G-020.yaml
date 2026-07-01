@@ -1,0 +1,185 @@
+# SAIKB Production Rule — Google Domain
+# Rule ID: G-020 | Evidence: RES-GOOGLE-005 | Module: MOD-GOOGLE-004
+
+rule_id: "G-020"
+
+schema_version: "1.0"
+
+uuid: "e0491a25-56ed-4d3a-d11c-3456789a0020"
+
+version: "1.0.0"
+
+title: "Images must be discoverable and optimized for Google image search appearance"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - image-seo
+    - google-images
+    - alt-text
+    - search-appearance
+  language: en
+
+category: media_seo
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on:
+  - G-017
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Images use HTML img elements with supported formats, descriptive alt text,
+    crawlable URLs, and relevant landing page context for Google image discovery.
+  fail_message: >
+    Images missing from HTML img, lacking alt text, using unsupported delivery,
+    or on weak landing pages for image search appearance.
+  recommendation: >
+    Embed images via img src; add descriptive alt text; use supported formats;
+    optimize landing page title and content; submit image sitemap for large sites;
+    signal preferred preview via primaryImageOfPage or og:image when appropriate.
+  references:
+    - "https://developers.google.com/search/docs/appearance/google-images"
+    - "research/google/RES-GOOGLE-005.yaml"
+
+purpose:
+  summary: >
+    Google image search appearance depends on discoverable indexable images via
+    HTML img src (not CSS-only), supported formats (BMP, GIF, JPEG, PNG, WebP,
+    SVG, AVIF), and landing page context including title, meta, surrounding text,
+    and alt text. Image sitemaps aid discovery including CDN URLs. Preferred image
+    previews can be signaled via schema.org primaryImageOfPage or og:image.
+    Google selects image previews automatically. This rule ensures technical and
+    metadata readiness for image search surfaces.
+  outcomes:
+    - "Images eligible for Google Images and text result image previews"
+    - "Accessible alt text for users and Google understanding"
+    - "Relevant image landing pages for query matching"
+
+implementation:
+  scope:
+    - "Content images on indexable pages"
+    - "Image sitemaps and CDN-hosted image URLs"
+  requirements:
+    - id: impl-1
+      description: >
+        Content images embedded with HTML img and src attribute — not CSS-only
+        background images for primary content images.
+    - id: impl-2
+      description: >
+        Images use supported formats; filename extension matches file type when
+        possible.
+    - id: impl-3
+      description: >
+        Every meaningful image has descriptive alt text in context — not stuffed
+        or empty on content images.
+    - id: impl-4
+      description: >
+        picture/srcset implementations include src fallback URL for crawlers.
+    - id: impl-5
+      description: >
+        Image landing pages have relevant title, meta, and surrounding text
+        describing the image subject.
+    - id: impl-6
+      description: >
+        Preferred preview image (when used) is relevant, high quality, not generic
+        logo, via primaryImageOfPage or og:image.
+  steps:
+    - order: 1
+      action: >
+        Audit img tags for missing alt, CSS-only images, and broken src URLs.
+    - order: 2
+      action: >
+        Add image sitemap for large or hard-to-discover image inventories.
+    - order: 3
+      action: >
+        Improve filenames and alt text on priority visual content.
+    - order: 4
+      action: >
+        Set primaryImageOfPage or og:image on key landing pages when one image
+        should dominate previews.
+  exceptions:
+    - "Decorative images may use empty alt per accessibility guidelines"
+    - "Inline data URI images acceptable when performance tradeoff documented"
+
+validation:
+  methods:
+    - type: automated
+      description: >
+        Crawl images; flag missing alt on content images, unsupported formats,
+        broken URLs, CSS-only primary images.
+    - type: manual
+      description: >
+        Review Google Images appearance for brand queries; verify landing page
+        relevance on sample images.
+  pass_criteria:
+    - "Priority content images have img src and descriptive alt"
+    - "Supported image formats on audited sample"
+    - "Image landing pages have relevant title and context text"
+  fail_criteria:
+    - "Primary product/content images CSS-only without img fallback"
+    - "Widespread missing alt on meaningful images"
+    - "Image URLs blocked from crawling or returning errors"
+
+source:
+  primary:
+    title: "Google Search Central — Google image SEO best practices"
+    url: "https://developers.google.com/search/docs/appearance/google-images"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "SAIKB Research — RES-GOOGLE-005"
+      url: "research/google/RES-GOOGLE-005.yaml"
+      accessed: "2026-07-01"
+    - title: "Google Search Central — Visual Elements gallery of Google Search"
+      url: "https://developers.google.com/search/docs/appearance/visual-elements-gallery"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "google-images-seo"
+  documentation_url: "https://developers.google.com/search/docs/appearance/google-images"
+  section: "Google image SEO best practices"
+  guideline_type: official
+  applies_to:
+    - web_search
+    - google_images
+  excerpts:
+    - >
+      Google doesn't index CSS images.
+    - >
+      The most important attribute when it comes to providing more metadata for an
+      image is the alt text.
+  notes: >
+    Technical indexability prerequisites per RES-GOOGLE-004 apply to image URLs.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Production rule — image search appearance"
+    changes:
+      - "Derived from RES-GOOGLE-005"
+      - "Depends on G-017"
+
+engines:
+  - seo_audit
