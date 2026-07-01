@@ -8,6 +8,8 @@
 
 rule_id: "G-001"
 
+schema_version: "1.0"
+
 uuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
 
 version: "1.0.0"
@@ -32,6 +34,8 @@ category: on_page_seo
 
 priority: high
 
+severity: major
+
 confidence: established
 
 rule_type: requirement
@@ -39,6 +43,27 @@ rule_type: requirement
 status: active
 
 last_reviewed: "2026-07-01"
+
+depends_on: []
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    All indexable pages have unique, descriptive HTML title elements that reflect
+    page-specific content.
+  fail_message: >
+    One or more indexable pages have missing, duplicate, empty, or generic title
+    elements that do not describe page-specific content.
+  recommendation: >
+    Inventory titles across indexable URLs, resolve duplicate clusters, and rewrite
+    generic titles to include the page's primary topic before the next crawl.
+  references:
+    - "https://developers.google.com/search/docs/appearance/title-link"
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
 
 purpose:
   summary: >
@@ -140,6 +165,13 @@ google_reference:
     descriptive or relevant; providing unique, accurate titles remains best practice.
 
 history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: updated
+    summary: "Migrated to rule schema v1.0"
+    changes:
+      - "Added schema_version, severity, depends_on, automation, and output blocks"
   - version: "1.0.0"
     date: "2026-07-01"
     author: "suncorp-kb@suncorp.ai"

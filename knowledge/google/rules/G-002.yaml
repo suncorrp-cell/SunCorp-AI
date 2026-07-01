@@ -1,0 +1,210 @@
+# SAIKB Production Rule — Google Domain
+# -----------------------------------------------------------------------------
+# Rule ID:    G-002
+# UUID:       b2c3d4e5-f6a7-4890-b123-456789abcdef
+# Domain:     google
+# Evidence:    RES-GOOGLE-001
+# File:       knowledge/google/rules/G-002.yaml
+# -----------------------------------------------------------------------------
+
+rule_id: "G-002"
+
+schema_version: "1.0"
+
+uuid: "b2c3d4e5-f6a7-4890-b123-456789abcdef"
+
+version: "1.0.0"
+
+title: "Content must be created primarily for people, not to manipulate search rankings"
+
+metadata:
+  domain: google
+  created: "2026-07-01"
+  updated: "2026-07-01"
+  authors:
+    - name: "SunCorp AI Knowledge Base"
+      role: maintainer
+  tags:
+    - people-first
+    - helpful-content
+    - content-quality
+    - search-essentials
+  language: en
+
+category: content_quality
+
+priority: high
+
+severity: major
+
+confidence: established
+
+rule_type: requirement
+
+status: active
+
+last_reviewed: "2026-07-01"
+
+depends_on: []
+
+automation:
+  detectable: true
+  autofix: false
+  human_review_required: true
+
+output:
+  pass_message: >
+    Content is created primarily for people: documented audience, people-first
+    intent, and no unresolved search-engine-first warning patterns.
+  fail_message: >
+    Content is primarily made to attract search engine visits or exhibits
+    search-engine-first patterns without demonstrated people-first value.
+  recommendation: >
+    Complete Google's people-first self-assessment, define audience and user
+    goals, and remediate thin, automated, or trend-only pages before publish.
+  references:
+    - "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    - "https://developers.google.com/search/docs/essentials"
+    - "research/google/RES-GOOGLE-001.yaml"
+
+purpose:
+  summary: >
+    Google's automated ranking systems prioritize helpful, reliable information
+    created to benefit people, not content created to manipulate search engine
+    rankings. People-first content serves an existing or intended audience,
+    demonstrates first-hand expertise, and leaves readers informed and satisfied.
+    Content made primarily to attract search engine visits is not aligned with
+    what Google's systems seek to reward. This rule encodes that editorial
+    intent as an enforceable content-quality requirement for SunCorp AI audits.
+  outcomes:
+    - "Content strategy aligned with Google Search Essentials key best practices"
+    - "Reduced risk of search-engine-first patterns that Google explicitly warns against"
+    - "Clear editorial gate for content engineering and audit workflows"
+
+implementation:
+  scope:
+    - "All indexable editorial content (articles, guides, landing pages, blog posts)"
+    - "New content at creation and existing content at audit or refresh"
+  requirements:
+    - id: impl-1
+      description: >
+        Content is created for an existing or intended audience that would find
+        it useful if they came directly to the site — not solely to attract
+        search engine visits.
+    - id: impl-2
+      description: >
+        The primary purpose ("why") for publishing is to help people achieve
+        their goal; attracting search engine visits is not the primary purpose.
+    - id: impl-3
+      description: >
+        Content clearly demonstrates first-hand expertise and depth of knowledge
+        where the topic requires it (e.g., from using a product, service, or
+        visiting a place).
+    - id: impl-4
+      description: >
+        After reading, a user should leave having learned enough about the
+        topic to help achieve their goal and feeling they had a satisfying
+        experience.
+    - id: impl-5
+      description: >
+        Content avoids search-engine-first warning signs: mass topic production
+        hoping some ranks, extensive automation across many topics without
+        value, thin summarization of others, trend-chasing without audience fit,
+        and publishing mainly because a niche seems to get search traffic
+        without real expertise.
+  steps:
+    - order: 1
+      action: >
+        Define the intended audience and the user goal each piece of content
+        serves before production begins.
+    - order: 2
+      action: >
+        Complete Google's people-first self-assessment questions during editorial
+        review (audience usefulness, expertise, satisfaction).
+    - order: 3
+      action: >
+        Flag and remediate pages that exist primarily for search traffic or
+        match search-engine-first warning patterns.
+    - order: 4
+      action: >
+        Apply SEO enhancements only after people-first intent is confirmed;
+        SEO should support discovery of helpful content, not replace it.
+  exceptions:
+    - "Utility pages with minimal prose (e.g. login, checkout) where editorial intent is N/A"
+    - "Legal or compliance disclosures required regardless of audience search behavior"
+
+validation:
+  methods:
+    - type: manual
+      description: >
+        Editorial review using Google people-first and search-engine-first
+        question sets from Search Central; document reviewer sign-off.
+    - type: automated
+      description: >
+        Heuristic flags for thin content, mass templated pages, and topic
+        sprawl patterns — always confirmed by human review.
+  pass_criteria:
+    - "Documented intended audience and user goal for the content"
+    - "Reviewer confirms primary purpose is helping people, not attracting search visits"
+    - "People-first self-assessment questions answered affirmatively for a representative sample"
+    - "No unresolved search-engine-first warning patterns on audited pages"
+  fail_criteria:
+    - "Content exists primarily to attract search engine visits"
+    - "No identifiable audience would find the content useful when arriving directly"
+    - "Multiple search-engine-first warning signs present (thin summaries, trend-only topics, automation at scale without value)"
+    - "Primary publishing motivation documented as search traffic over user need"
+
+source:
+  primary:
+    title: "Google Search Central — Creating helpful, reliable, people-first content"
+    url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+    accessed: "2026-07-01"
+  supporting:
+    - title: "Google Search Central — Google Search Essentials"
+      url: "https://developers.google.com/search/docs/essentials"
+      accessed: "2026-07-01"
+    - title: "SAIKB Research — RES-GOOGLE-001"
+      url: "research/google/RES-GOOGLE-001.yaml"
+      accessed: "2026-07-01"
+
+google_reference:
+  doc_id: "creating-helpful-content"
+  documentation_url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  section: "Focus on people-first content"
+  guideline_type: official
+  applies_to:
+    - web_search
+  excerpts:
+    - >
+      People-first content means content that's created primarily for people,
+      and not to manipulate search engine rankings.
+    - >
+      We recommend that you focus on creating people-first content to be
+      successful with Google Search, rather than search engine-first content
+      made primarily to gain search engine rankings.
+  notes: >
+    Google Search Essentials lists creating helpful, reliable, people-first
+    content as a key best practice. SEO applied to people-first content can
+    be helpful per Google; search-engine-first content is not aligned with
+    what Google's systems seek to reward.
+
+history:
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: updated
+    summary: "Migrated to rule schema v1.0"
+    changes:
+      - "Added schema_version, severity, depends_on, automation, and output blocks"
+  - version: "1.0.0"
+    date: "2026-07-01"
+    author: "suncorp-kb@suncorp.ai"
+    action: created
+    summary: "Initial production rule — people-first content requirement"
+    changes:
+      - "Derived from RES-GOOGLE-001 evidence"
+      - "Published with established confidence and content_engineering binding"
+
+engines:
+  - seo_audit
+  - content_engineering

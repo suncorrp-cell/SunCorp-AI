@@ -108,6 +108,7 @@ Every research file is a single YAML document with **required top-level fields**
 | `source` | object | Primary citation (`title`, `url`, `authors`, `publisher`, `identifier`) |
 | `publication_date` | date \| null | Source publish date `YYYY-MM-DD` |
 | `retrieved_date` | date | When source was last fetched or verified |
+| `document_tracking` | object | Source lifecycle metadata (see below) |
 | `summary` | string | Executive summary and SAIKB relevance |
 | `key_findings` | string[] | Distilled, actionable claims |
 | `important_quotes` | array | Verbatim excerpts with attribution |
@@ -146,6 +147,12 @@ Every research file is a single YAML document with **required top-level fields**
 #### Nested object shapes
 
 ```yaml
+document_tracking:
+  document_type: string    # Living Documentation | Versioned | Static
+  version: string          # Publisher version or "Current"
+  last_verified: string    # YYYY-MM-DD
+  review_frequency: string # Quarterly | Monthly | Annual | Ad hoc
+
 source:
   title: string
   url: string

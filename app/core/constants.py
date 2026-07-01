@@ -13,6 +13,4 @@ KNOWLEDGE_DOMAINS: tuple[str, ...] = (
     "internal_links",
     "images",
     "gbp",
-    "experiments",
-    "validation",
 )

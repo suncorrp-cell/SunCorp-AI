@@ -1,0 +1,209 @@
+# SAIKB Production Research Record — Google Domain
+# -----------------------------------------------------------------------------
+# Research ID:  RES-GOOGLE-001
+# Primary source: Google Search Essentials (Search Central)
+# Supporting source (linked from Essentials): Creating helpful, reliable,
+#   people-first content
+# -----------------------------------------------------------------------------
+
+research_id: "RES-GOOGLE-001"
+
+title: "Google Search Essentials — helpful, people-first content and what to avoid"
+
+domain: google
+
+source_type: official_guidance
+
+source:
+  title: "Google Search Essentials (formerly Webmaster Guidelines)"
+  url: "https://developers.google.com/search/docs/essentials"
+  authors:
+    - "Google Search Central"
+  publisher: "Google"
+  identifier: ""
+
+publication_date: null
+
+retrieved_date: "2026-07-01"
+
+document_tracking:
+  document_type: "Living Documentation"
+  version: "Current"
+  last_verified: "2026-07-01"
+  review_frequency: "Quarterly"
+
+summary: >
+  Google Search Essentials defines the core requirements for web content to be
+  eligible to appear and perform well in Google Search: technical requirements,
+  spam policies, and key best practices. Among the key best practices, Google
+  explicitly lists creating helpful, reliable, people-first content. The linked
+  Search Central guide "Creating helpful, reliable, people-first content"
+  (https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+  expands on how Google's automated ranking systems prioritize information
+  created to benefit people rather than to manipulate rankings. Together these
+  official documents establish that successful content should serve an existing
+  or intended audience, demonstrate first-hand expertise, provide original value
+  beyond obvious or copied material, and avoid tactics aimed primarily at search
+  engine visits. Google states that SEO applied to people-first content can be
+  helpful, but content made primarily to attract search engine visits is not
+  aligned with what its systems seek to reward. E-E-A-T (experience, expertise,
+  authoritativeness, trustworthiness) is used by Google's systems as a conceptual
+  framework to identify helpful content; Google notes that E-E-A-T itself is
+  not a specific ranking factor.
+
+key_findings:
+  - >
+    Google Search Essentials organizes eligibility into three pillars: technical
+    requirements, spam policies, and key best practices — meeting them does
+    not guarantee crawling, indexing, or serving.
+  - >
+    A core best practice in Google Search Essentials is to create helpful,
+    reliable, people-first content.
+  - >
+    Google's automated ranking systems are designed to prioritize helpful,
+    reliable information created to benefit people, not content created to
+    manipulate search engine rankings.
+  - >
+    People-first content is content created primarily for people, not to
+    manipulate search engine rankings; creators should have an existing or
+    intended audience that would find the content useful if they came directly
+    to the site.
+  - >
+    Google recommends focusing on people-first content rather than
+    search-engine-first content made primarily to gain search engine rankings.
+  - >
+    Helpful content should clearly demonstrate first-hand expertise and depth of
+    knowledge (e.g., from having used a product, service, or visited a place).
+  - >
+    After reading people-first content, someone should leave having learned
+    enough about a topic to help achieve their goal and feeling they had a
+    satisfying experience.
+  - >
+    Warning signs of search-engine-first content include: content primarily made
+    to attract search engine visits; producing lots of content on many topics
+    hoping some performs well; extensive automation across many topics; mainly
+    summarizing others without adding much value; writing about trending topics
+    only for search traffic; writing to a word count because of a belief Google
+    prefers one; entering a niche without expertise mainly for traffic; and
+    changing page dates without substantial content changes.
+  - >
+    Content should provide original information, reporting, research, or
+    analysis; a substantial, complete description of the topic; and insightful
+    analysis beyond the obvious — not simply copying or rewriting other sources
+    without substantial additional value and originality.
+  - >
+    Expertise signals include clear sourcing, evidence of expertise, background
+    about the author or publishing site (author pages, About pages), content
+    written or reviewed by someone who demonstrably knows the topic, and absence
+    of easily verified factual errors.
+  - >
+    Google's systems use a mix of factors related to E-E-A-T to identify helpful
+    content; trust is the most important aspect, and content does not necessarily
+    need to demonstrate all E-E-A-T dimensions. E-E-A-T is not itself a
+    specific ranking factor.
+  - >
+    The "Why" for creating content should be primarily to help people; if the
+    why is primarily to attract search engine visits, that is not aligned with
+    what Google's systems seek to reward.
+  - >
+    SEO can be helpful when applied to people-first content rather than
+    search-engine-first content; Google's own SEO guide covers best practices
+    for helping search engines discover and understand content.
+
+important_quotes:
+  - quote: >
+      Create helpful, reliable, people-first content.
+    attribution: "Google Search Central"
+    page_or_section: "Google Search Essentials — Key best practices"
+
+  - quote: >
+      Google's automated ranking systems are designed to prioritize helpful,
+      reliable information that's created to benefit people, and not content
+      that's created to manipulate search engine rankings.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content"
+
+  - quote: >
+      People-first content means content that's created primarily for people,
+      and not to manipulate search engine rankings.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Focus on people-first content"
+
+  - quote: >
+      We recommend that you focus on creating people-first content to be
+      successful with Google Search, rather than search engine-first content
+      made primarily to gain search engine rankings.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Avoid creating search engine-first content"
+
+  - quote: >
+      Does your content clearly demonstrate first-hand expertise and a depth of
+      knowledge (for example, expertise that comes from having actually used a
+      product or service, or visiting a place)?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Focus on people-first content"
+
+  - quote: >
+      Does the content provide original information, reporting, research, or
+      analysis?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Content and quality questions"
+
+  - quote: >
+      If the content draws on other sources, does it avoid simply copying or
+      rewriting those sources, and instead provide substantial additional value
+      and originality?
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Content and quality questions"
+
+  - quote: >
+      SEO can be a helpful activity when it is applied to people-first content,
+      rather than search engine-first content.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — What about SEO? Isn't that search engine-first?"
+
+  - quote: >
+      The "why" should be that you're creating content primarily to help people,
+      content that is useful to visitors if they come to your site directly.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Why (was the content created)"
+
+  - quote: >
+      If the "why" is that you're primarily making content to attract search
+      engine visits, that's not aligned with what our systems seek to reward.
+    attribution: "Google Search Central"
+    page_or_section: "Creating helpful, reliable, people-first content — Why (was the content created)"
+
+applicable_rules:
+  - G-002
+  - G-003
+  - G-004
+  - G-005
+
+confidence: established
+
+limitations:
+  - >
+    Google Search Essentials and the linked helpful-content guide are living
+    documentation; Google may revise wording or structure without a published
+    revision date. publication_date is therefore recorded as null.
+  - >
+    Google states that meeting Essentials requirements and best practices does
+    not guarantee that a page will be crawled, indexed, or served in Search.
+  - >
+    Self-assessment questions in the helpful-content guide are evaluative
+    guidance for creators; affirmative answers do not guarantee ranking outcomes.
+  - >
+    E-E-A-T is described by Google as a framework its systems use conceptually;
+    Google explicitly states E-E-A-T is not a specific ranking factor.
+  - >
+    This record synthesizes Google Search Essentials and its linked
+    people-first content guide; detailed YMYL, authorship, AI-disclosure, and
+    page-experience guidance on the same page are out of scope for this summary
+    but may inform additional future rules.
+
+review_status: approved
+
+reviewed_by: "SunCorp AI Knowledge Base"
+
+last_reviewed: "2026-07-01"

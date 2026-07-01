@@ -5,6 +5,7 @@ Uses pydantic-settings for validation and .env support.
 """
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, PostgresDsn, computed_field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -37,6 +38,11 @@ class Settings(BaseSettings):
     # Reserved for future pgvector embedding columns (no tables in phase 1)
     pgvector_enabled: bool = Field(default=False, alias="PGVECTOR_ENABLED")
     pgvector_dimension: int = Field(default=1536, alias="PGVECTOR_DIMENSION")
+
+    knowledge_base_path: Path = Field(
+        default_factory=lambda: Path(__file__).resolve().parent.parent.parent / "knowledge",
+        alias="KNOWLEDGE_BASE_PATH",
+    )
 
     @computed_field  # type: ignore[prop-decorator]
     @property

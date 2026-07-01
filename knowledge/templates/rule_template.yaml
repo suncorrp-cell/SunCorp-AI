@@ -3,9 +3,10 @@
 # Copy this file to: knowledge/<domain>/rules/<RULE-ID>.yaml
 # Example: knowledge/google/rules/G-001.yaml
 #
-# Required fields (top-level keys):
-#   rule_id, uuid, version, title, metadata, category, priority, confidence,
-#   purpose, implementation, validation, source, status, last_reviewed, history
+# Required fields (all top-level keys below):
+#   schema_version, rule_id, uuid, version, title, metadata, category, priority,
+#   severity, confidence, rule_type, status, last_reviewed, depends_on, automation,
+#   output, purpose, implementation, validation, source, history
 #
 # Google domain rules (knowledge/google/rules/) MUST also include:
 #   google_reference
@@ -23,6 +24,9 @@
 
 # Stable identifier: <DOMAIN-PREFIX>-<NNN> (e.g. G-001 for google domain)
 rule_id: "G-000"
+
+# Frozen rule schema version (only "1.0" supported by the loader)
+schema_version: "1.0"
 
 # Immutable RFC 4122 UUID — assign once at creation; never reuse across rules
 uuid: "00000000-0000-4000-8000-000000000000"
@@ -51,6 +55,9 @@ category: on_page_seo
 # Taxonomy: priorities.yaml
 priority: medium
 
+# Rule engine severity (v1.0): critical | major | minor | info
+severity: minor
+
 # Taxonomy: confidence.yaml
 confidence: moderate
 
@@ -62,6 +69,23 @@ status: draft
 
 # ISO 8601 date of last editorial or evidence review (YYYY-MM-DD)
 last_reviewed: "2026-01-01"
+
+# Rule IDs that must be satisfied before this rule applies (execution deferred)
+depends_on: []
+
+# Engine automation contract (replaces inferring from validation.methods alone)
+automation:
+  detectable: false
+  autofix: false
+  human_review_required: true
+
+# Standardized engine output messages (no execution in this phase)
+output:
+  pass_message: "Rule G-000 passed: concise pass summary for auditors"
+  fail_message: "Rule G-000 failed: concise fail summary for auditors"
+  recommendation: "Actionable remediation guidance when the rule fails"
+  references:
+    - "https://example.com/documentation"
 
 # Why this rule exists and what outcome it drives
 purpose:

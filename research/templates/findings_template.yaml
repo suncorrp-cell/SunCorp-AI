@@ -8,7 +8,7 @@
 #
 # Required fields (all top-level keys below):
 #   research_id, title, domain, source_type, source, publication_date,
-#   retrieved_date, summary, key_findings, important_quotes, applicable_rules,
+#   retrieved_date, document_tracking, summary, key_findings, important_quotes, applicable_rules,
 #   confidence, limitations, review_status, reviewed_by, last_reviewed
 #
 # Taxonomy references:
@@ -46,6 +46,13 @@ publication_date: "2026-01-01"
 
 # ISO 8601 date this research record was last fetched or verified
 retrieved_date: "2026-01-01"
+
+# Source document lifecycle — especially for living docs without publication_date
+document_tracking:
+  document_type: "Living Documentation"  # Living Documentation | Versioned | Static
+  version: "Current"                     # Publisher version or "Current" if unversioned
+  last_verified: "2026-01-01"            # YYYY-MM-DD — last content accuracy check
+  review_frequency: "Quarterly"          # Quarterly | Monthly | Annual | Ad hoc
 
 summary: >
   Executive summary of the source, methodology, and why it matters for SAIKB.
